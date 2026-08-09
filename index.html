@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计划需求管理系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-light: #dbeafe;
+            --primary-dark: #1d4ed8;
+            --bg: #f0f4f8;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.04);
+            --radius: 14px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* ===== Header ===== */
+        .header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+            color: white;
+            padding: 48px 40px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: 15%;
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 15px;
+            opacity: 0.85;
+            font-weight: 400;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 24px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .stat-dot.online { background: #4ade80; box-shadow: 0 0 8px rgba(74, 222, 128, 0.6); }
+        .stat-dot.dev { background: #fbbf24; }
+
+        .stat-text {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        /* ===== Main Content ===== */
+        .main {
+            max-width: 1200px;
+            margin: -20px auto 0;
+            padding: 0 40px 48px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+            margin: 32px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* ===== Module Grid ===== */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .module-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module-card.active {
+            cursor: pointer;
+        }
+
+        .module-card.active:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .module-card.dev {
+            opacity: 0.75;
+        }
+
+        .module-card.dev:hover {
+            opacity: 0.9;
+        }
+
+        .module-header {
+            padding: 28px 28px 20px;
+            position: relative;
+        }
+
+        .module-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .module-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        /* Icon color themes */
+        .icon-blue { background: var(--primary-light); color: var(--primary); }
+        .icon-green { background: #d1fae5; color: #059669; }
+        .icon-orange { background: #ffedd5; color: #ea580c; }
+        .icon-purple { background: #ede9fe; color: #7c3aed; }
+
+        .module-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .module-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .module-footer {
+            padding: 16px 28px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            background: #fafbfc;
+        }
+
+        .status-badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-online {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .status-dev {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+
+        .status-dot-small {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .status-online .status-dot-small { background: var(--success); }
+        .status-dev .status-dot-small { background: var(--warning); }
+
+        .module-action {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: gap 0.2s;
+        }
+
+        .module-card.active:hover .module-action {
+            gap: 8px;
+        }
+
+        .module-action.dev-text {
+            color: var(--text-muted);
+        }
+
+        /* Dev overlay */
+        .dev-overlay {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--warning-light);
+            color: var(--warning);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== Feature Tags ===== */
+        .feature-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .feature-tag {
+            font-size: 12px;
+            color: var(--text-secondary);
+            background: #f1f5f9;
+            padding: 3px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .header { padding: 32px 24px; }
+            .header h1 { font-size: 24px; }
+            .main { padding: 0 24px 32px; }
+            .module-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Header ===== -->
+    <div class="header">
+        <div class="header-content">
+            <h1>计划需求管理系统</h1>
+            <p>供应链计划与需求管理一体化平台 · 统一入口</p>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-dot online"></span>
+                    <span class="stat-text">2 个模块已上线</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-dot dev"></span>
+                    <span class="stat-text">2 个模块开发中</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Main Content ===== -->
+    <div class="main">
+
+        <!-- 已上线模块 -->
+        <h2 class="section-title">已上线模块</h2>
+        <div class="module-grid">
+
+            <!-- 出货方案生成器 -->
+            <a class="module-card active" href="https://97powermen.github.io/shipment-plan-generator/" target="_blank" style="text-decoration:none;color:inherit;">
+                <div class="module-header">
+                    <div class="module-icon icon-blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 16v-2a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2"/>
+                            <rect x="2" y="16" width="20" height="5" rx="1"/>
+                            <path d="M7 9.5a2.5 2.5 0 0 0 5 0V6a2.5 2.5 0 0 0-5 0"/>
+                            <path d="M12 7h6l2 3v6"/>
+                            <circle cx="17" cy="18.5" r="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="module-title">出货方案生成器</div>
+                    <div class="module-desc">产品出货衔接方案工具，支持批量汇总、集装箱/散货出货汇总、补货下单表等多模式计算，覆盖需求、库存与安全库存全链路逻辑。</div>
+                    <div class="feature-tags">
+                        <span class="feature-tag">批量汇总</span>
+                        <span class="feature-tag">补货下单表</span>
+                        <span class="feature-tag">多模式计算</span>
+                    </div>
+                </div>
+                <div class="module-footer">
+                    <span class="status-badge status-online">
+                        <span class="status-dot-small"></span>
+                        已上线
+                    </span>
+                    <span class="module-action">点击进入 →</span>
+                </div>
+            </a>
+
+            <!-- 海外仓收费可视化 -->
+            <a class="module-card active" href="https://97powermen.github.io/warehouse-pricing/" target="_blank" style="text-decoration:none;color:inherit;">
+                <div class="module-header">
+                    <div class="module-icon icon-green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                            <line x1="3" y1="22" x2="21" y2="22"/>
+                        </svg>
+                    </div>
+                    <div class="module-title">海外仓收费可视化</div>
+                    <div class="module-desc">PNP / NJ / NY 海外仓场景收费明细看板，支持多维度费用对比与可视化分析，已部署至 GitHub Pages 持续在线访问。</div>
+                    <div class="feature-tags">
+                        <span class="feature-tag">PNP仓</span>
+                        <span class="feature-tag">NJ仓</span>
+                        <span class="feature-tag">NY仓</span>
+                        <span class="feature-tag">在线访问</span>
+                    </div>
+                </div>
+                <div class="module-footer">
+                    <span class="status-badge status-online">
+                        <span class="status-dot-small"></span>
+                        已上线
+                    </span>
+                    <span class="module-action">点击进入 →</span>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- 开发中模块 -->
+        <h2 class="section-title">开发中模块</h2>
+        <div class="module-grid">
+
+            <!-- 计划备货分析 -->
+            <div class="module-card dev">
+                <div class="dev-overlay">开发中</div>
+                <div class="module-header">
+                    <div class="module-icon icon-orange">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
+                    </div>
+                    <div class="module-title">计划备货分析</div>
+                    <div class="module-desc">基于 FBA 库存、在途可到、安全库存、目标库存等多维度数据，自动计算建议备货量与计划周期，支持批量导入与多人协作。</div>
+                    <div class="feature-tags">
+                        <span class="feature-tag">备货量计算</span>
+                        <span class="feature-tag">批量导入</span>
+                        <span class="feature-tag">前置期管理</span>
+                    </div>
+                </div>
+                <div class="module-footer">
+                    <span class="status-badge status-dev">
+                        <span class="status-dot-small"></span>
+                        开发中
+                    </span>
+                    <span class="module-action dev-text">敬请期待</span>
+                </div>
+            </div>
+
+            <!-- 产品销量达成率看板 -->
+            <div class="module-card dev">
+                <div class="dev-overlay">开发中</div>
+                <div class="module-header">
+                    <div class="module-icon icon-purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                            <line x1="3" y1="20" x2="21" y2="20"/>
+                        </svg>
+                    </div>
+                    <div class="module-title">产品销量达成率看板</div>
+                    <div class="module-desc">覆盖经营总览、区域+1级、小组+1级、小平台、南美项目、TOP20 六大板块，按周/月达成率与预测满足率自动同步共享文件夹数据。</div>
+                    <div class="feature-tags">
+                        <span class="feature-tag">六大板块</span>
+                        <span class="feature-tag">周/月达成率</span>
+                        <span class="feature-tag">自动同步</span>
+                    </div>
+                </div>
+                <div class="module-footer">
+                    <span class="status-badge status-dev">
+                        <span class="status-dot-small"></span>
+                        开发中
+                    </span>
+                    <span class="module-action dev-text">敬请期待</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===== Footer ===== -->
+    <div class="footer">
+        <p>计划需求管理系统 · 供应链计划平台 &copy; 2026</p>
+    </div>
+
+    <script>
+        // 添加卡片点击波纹效果
+        document.querySelectorAll('.module-card.active').forEach(card => {
+            card.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${e.clientX - rect.left - size/2}px;
+                    top: ${e.clientY - rect.top - size/2}px;
+                    background: rgba(37, 99, 235, 0.08);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                `;
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // 添加动画样式
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to { transform: scale(2); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
