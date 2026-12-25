@@ -724,6 +724,55 @@
         }
         .metric-card.clickable { cursor: pointer; }
 
+        /* ===== World Clock Strip ===== */
+        .clock-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .clock-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 11px 14px 10px;
+            min-height: 88px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .clock-card:hover { border-color: var(--border-light); transform: translateY(-1px); }
+        .clock-card.is-local { border-color: rgba(var(--accent-rgb), 0.38); }
+        .clock-card::after {
+            content: '';
+            position: absolute; right: -30px; top: -30px;
+            width: 104px; height: 104px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--accent-strong-rgb), 0.16), transparent 70%);
+            pointer-events: none;
+        }
+        .clock-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+        .clock-city { font-size: 12.5px; font-weight: 600; color: var(--text-strong); letter-spacing: 0.2px; }
+        .clock-zone, .clock-tag {
+            font-size: 10px; line-height: 15px; padding: 0 5px;
+            border-radius: 4px; white-space: nowrap;
+        }
+        .clock-zone {
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            font-variant-numeric: tabular-nums;
+        }
+        .clock-tag {
+            margin-left: auto;
+            color: var(--accent-text);
+            background: rgba(var(--accent-rgb), 0.14);
+            border: 1px solid rgba(var(--accent-rgb), 0.3);
+        }
+        .clock-time { display: flex; align-items: baseline; gap: 1px; font-variant-numeric: tabular-nums; }
+        .clock-hm { font-size: 25px; font-weight: 700; color: var(--text-strong); letter-spacing: 0.5px; line-height: 1.1; }
+        .clock-sec { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+        .clock-date { margin-top: 4px; font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .clock-card::after { background: none; }
+
         /* Filter status bar */
         .filter-bar {
             display: none;
@@ -1334,6 +1383,7 @@
             .metric-grid.domains { grid-template-columns: repeat(4, minmax(0, 1fr)); }
             .chart-row { grid-template-columns: 1fr; }
             .wh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .clock-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
         @media (max-width: 860px) {
             .sidebar { display: none; }
@@ -1342,6 +1392,7 @@
             .metric-grid, .metric-grid.domains { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .module-grid { grid-template-columns: 1fr; }
             .wh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .clock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .content { padding: 16px 14px 0; }
         }
     </style>
@@ -1721,6 +1772,9 @@
                     <div class="metric-value" id="domainWhCount">30</div>
                 </div>
             </div>
+
+            <!-- Row 3: 世界时钟 -->
+            <div class="clock-grid" id="clockGrid" aria-label="主要城市当前时间"></div>
 
             <!-- Charts -->
             <div class="chart-row" id="chart-section">
@@ -2948,6 +3002,86 @@
 
             renderUpdates();
             syncUpdateBadge();
+        })();
+    </script>
+
+    <script>
+        // ===== 世界时钟（工作台首页）=====
+        (function () {
+            var grid = document.getElementById('clockGrid');
+            if (!grid) return;
+            var CITIES = [
+                { city: '北京', tz: 'Asia/Shanghai', note: '中国标准时间', local: true },
+                { city: '纽约', tz: 'America/New_York', note: '美东时间' },
+                { city: '柏林', tz: 'Europe/Berlin', note: '中欧时间' },
+                { city: '伦敦', tz: 'Europe/London', note: '英国时间' },
+                { city: '旧金山', tz: 'America/Los_Angeles', note: '美西时间' }
+            ];
+            var cards = [];
+
+            function zoneLabel(tz, d) {
+                try {
+                    var p = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' })
+                        .formatToParts(d).filter(function (x) { return x.type === 'timeZoneName'; })[0];
+                    if (p) {
+                        var v = String(p.value);
+                        if (v === 'GMT') return 'GMT+0';
+                        if (/^GMT/.test(v)) return v;
+                    }
+                } catch (e) {}
+                return '';
+            }
+
+            CITIES.forEach(function (c) {
+                var card = document.createElement('div');
+                card.className = 'clock-card' + (c.local ? ' is-local' : '');
+                card.title = c.city + ' · ' + c.note + '（' + c.tz + '）';
+                card.innerHTML =
+                    '<div class="clock-head">'
+                    + '<span class="clock-city">' + c.city + '</span>'
+                    + '<span class="clock-zone"></span>'
+                    + (c.local ? '<span class="clock-tag">本地</span>' : '')
+                    + '</div>'
+                    + '<div class="clock-time"><span class="clock-hm">--:--</span><span class="clock-sec">:--</span></div>'
+                    + '<div class="clock-date">--/-- --</div>';
+                grid.appendChild(card);
+                var fmtTime = null, fmtDate = null, fmtWeek = null;
+                try {
+                    fmtTime = new Intl.DateTimeFormat('en-GB', { timeZone: c.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+                    fmtDate = new Intl.DateTimeFormat('zh-CN', { timeZone: c.tz, month: '2-digit', day: '2-digit' });
+                    fmtWeek = new Intl.DateTimeFormat('zh-CN', { timeZone: c.tz, weekday: 'short' });
+                } catch (e) {}
+                cards.push({
+                    city: c, el: card,
+                    zone: card.querySelector('.clock-zone'),
+                    hm: card.querySelector('.clock-hm'),
+                    sec: card.querySelector('.clock-sec'),
+                    date: card.querySelector('.clock-date'),
+                    fmtTime: fmtTime, fmtDate: fmtDate, fmtWeek: fmtWeek, lastZone: null
+                });
+            });
+
+            function render() {
+                var now = new Date();
+                cards.forEach(function (item) {
+                    if (item.fmtTime) {
+                        var t = item.fmtTime.format(now);
+                        item.hm.textContent = t.slice(0, 5);
+                        item.sec.textContent = t.slice(5);
+                        item.date.textContent = item.fmtDate.format(now) + ' ' + item.fmtWeek.format(now);
+                    }
+                    var z = zoneLabel(item.city.tz, now);
+                    if (z && z !== item.lastZone) {
+                        item.zone.textContent = z;
+                        item.lastZone = z;
+                    }
+                });
+            }
+            function tick() {
+                render();
+                setTimeout(tick, 1000 - (Date.now() % 1000));
+            }
+            tick();
         })();
     </script>
 
