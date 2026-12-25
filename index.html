@@ -702,6 +702,7 @@
             gap: 12px;
             margin-bottom: 12px;
         }
+        .metric-grid.core { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .metric-grid.domains {
             grid-template-columns: repeat(4, minmax(0, 1fr));
             margin-bottom: 18px;
@@ -1678,41 +1679,13 @@
             </div>
 
             <!-- Row 1: Core Metrics -->
-            <div class="metric-grid">
+            <div class="metric-grid core">
                 <div class="metric-card" style="--bar:100%">
                     <div class="metric-top">
                         <span class="metric-label">模块总数</span>
                         <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
                     </div>
                     <div class="metric-value">9</div>
-                </div>
-                <div class="metric-card tone-green" style="--bar:33%">
-                    <div class="metric-top">
-                        <span class="metric-label">已上线模块</span>
-                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
-                    </div>
-                    <div class="metric-value">3</div>
-                </div>
-                <div class="metric-card tone-amber" style="--bar:67%">
-                    <div class="metric-top">
-                        <span class="metric-label">开发中模块</span>
-                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
-                    </div>
-                    <div class="metric-value">6</div>
-                </div>
-                <div class="metric-card tone-purple" style="--bar:33%">
-                    <div class="metric-top">
-                        <span class="metric-label">上线率</span>
-                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></span>
-                    </div>
-                    <div class="metric-value">33<small>%</small></div>
-                </div>
-                <div class="metric-card tone-cyan" style="--bar:100%">
-                    <div class="metric-top">
-                        <span class="metric-label">在线访问入口</span>
-                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-                    </div>
-                    <div class="metric-value">3</div>
                 </div>
                 <div class="metric-card tone-green" style="--bar:100%">
                     <div class="metric-top">
