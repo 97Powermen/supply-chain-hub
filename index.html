@@ -421,16 +421,16 @@
             width: 100%; height: 860px; display: block;
             border: 1px solid var(--border); border-radius: 8px; background: #0a1020;
         }
-        /* 搜一搜放大版 / 模型管理表格内容更高，单独加高内嵌高度 */
+        /* 问答助手放大版 / 模型管理表格内容更高，单独加高内嵌高度 */
         .kb-frame#searchFrame { height: 1000px; }
         .kb-frame#modelFrame { height: 1120px; }
 
-        /* 搜一搜：去掉外层面板左右留白，让内部通栏面板贴满内容区两侧 */
+        /* 问答助手：去掉外层面板左右留白，让内部通栏面板贴满内容区两侧 */
         #search-section { padding: 0; overflow: hidden; }
         #search-section .kb-head { padding: 18px 30px 14px; margin-bottom: 0; }
         #searchFrame { border: none; border-radius: 0; }
 
-        /* 知识库：与搜一搜一致，去掉外层面板标题与边框，内容通栏铺满 */
+        /* 知识库：与问答助手一致，去掉外层面板标题与边框，内容通栏铺满 */
         #knowledge-section { padding: 0; border: none; background: transparent; border-radius: 0; }
         #kbFrame { border: none; border-radius: 0; background: #0f172a; height: 900px; }
 
@@ -1042,9 +1042,9 @@
                 知识库
                 <span class="nav-count" id="navKbCount">0</span>
             </button>
-            <button class="nav-item" data-domain-filter="搜一搜">
+            <button class="nav-item" data-domain-filter="问答助手">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                搜一搜
+                问答助手
                 <span class="nav-count">问答</span>
             </button>
             <button class="nav-item" data-domain-filter="模型管理">
@@ -1216,9 +1216,9 @@
                     </div>
                     <div class="metric-value" id="metricKbCount">0</div>
                 </div>
-                <div class="metric-card tone-cyan clickable" data-domain-filter="搜一搜" style="--bar:100%">
+                <div class="metric-card tone-cyan clickable" data-domain-filter="问答助手" style="--bar:100%">
                     <div class="metric-top">
-                        <span class="metric-label">搜一搜</span>
+                        <span class="metric-label">问答助手</span>
                         <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
                     </div>
                     <div class="metric-value">1</div>
@@ -1517,17 +1517,17 @@
                 <iframe class="kb-frame" id="kbFrame" src="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH&view=docs" title="计划知识库文档管理" loading="lazy"></iframe>
             </div>
 
-            <!-- 搜一搜：知识库问答检索入口（标题由内嵌问答面板自带，避免重复） -->
+            <!-- 问答助手：知识库问答检索入口（标题由内嵌问答面板自带，避免重复） -->
             <div class="kb-panel" id="search-section">
-                <iframe class="kb-frame" id="searchFrame" src="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH&view=qa" title="计划知识库搜一搜" loading="lazy"></iframe>
+                <iframe class="kb-frame" id="searchFrame" src="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH&view=qa" title="计划知识库问答助手" loading="lazy"></iframe>
             </div>
 
-            <!-- 模型管理：大模型列表（关联搜一搜智能问答） -->
+            <!-- 模型管理：大模型列表（关联问答助手智能问答） -->
             <div class="kb-panel" id="models-section">
                 <div class="kb-head">
                     <div>
                         <div class="kb-title">模型管理 · 大模型列表</div>
-                        <div class="kb-sub">管理搜一搜「智能问答（调大模型）」调用的模型，设为生效后搜一搜立即改用该模型回答</div>
+                        <div class="kb-sub">管理问答助手「智能问答（调大模型）」调用的模型，设为生效后问答助手立即改用该模型回答</div>
                     </div>
                     <a class="kb-open" href="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH&view=models" target="_blank" rel="noopener">新窗口打开 ↗</a>
                 </div>
@@ -1957,7 +1957,7 @@
             '仓储与监控': 'warehouse',
             '成本与测算': 'cost',
             '知识库': 'book',
-            '搜一搜': 'search',
+            '问答助手': 'search',
             '模型管理': 'chip',
             '海外仓管理': 'overseas'
         };
@@ -2005,13 +2005,13 @@
                 s.style.display = visible ? '' : 'none';
             });
             knowledgeSection.classList.toggle('visible', domain === '知识库');
-            searchSection.classList.toggle('visible', domain === '搜一搜');
+            searchSection.classList.toggle('visible', domain === '问答助手');
             modelsSection.classList.toggle('visible', domain === '模型管理');
             warehouseSection.classList.toggle('visible', isWarehouse);
             filterName.textContent = domain;
             filterCount.textContent = isWarehouse ? '3 个子栏目'
                 : domain === '知识库' ? '文档管理入口'
-                : domain === '搜一搜' ? '1 个问答助手'
+                : domain === '问答助手' ? '1 个问答助手'
                 : domain === '模型管理' ? '大模型列表'
                 : count + ' 个模块';
             setPageHeading(domain, '计划需求管理系统 · ' + domain + ' · ' + filterCount.textContent, DOMAIN_ICONS[domain] || 'dashboard');
