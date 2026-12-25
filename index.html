@@ -428,6 +428,132 @@
         }
         .wh-empty { display: none; text-align: center; padding: 32px; color: var(--text-muted); font-size: 12px; }
         .wh-empty.visible { display: block; }
+
+        /* 海外仓管理 · 子栏目 */
+        .wh-tabs {
+            display: flex; gap: 6px; align-items: center;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 16px; padding-bottom: 0;
+            flex-wrap: wrap;
+        }
+        .wh-tab {
+            background: transparent; border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-secondary);
+            padding: 9px 16px 10px;
+            font-size: 13px; font-weight: 500; cursor: pointer;
+            transition: color 0.18s, border-color 0.18s;
+            display: flex; align-items: center; gap: 7px;
+        }
+        .wh-tab:hover { color: #eaf1ff; }
+        .wh-tab.active { color: #7dd3fc; border-bottom-color: #38bdf8; font-weight: 600; }
+        .wh-tab .tab-count {
+            font-size: 10px; color: var(--text-muted);
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            border-radius: 9px; padding: 0 6px; line-height: 17px;
+        }
+        .wh-tab.active .tab-count {
+            color: #7dd3fc; background: rgba(56,189,248,0.12);
+            border-color: rgba(56,189,248,0.3);
+        }
+        .wh-pane { display: none; }
+        .wh-pane.active { display: block; }
+        .quote-empty {
+            text-align: center; padding: 64px 20px;
+            background: var(--card-bg); border: 1px dashed var(--border-light);
+            border-radius: 8px;
+        }
+        .quote-empty-icon {
+            width: 48px; height: 48px; margin: 0 auto 14px;
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            background: rgba(56,189,248,0.1); color: #7dd3fc;
+            border: 1px solid rgba(56,189,248,0.22);
+        }
+        .quote-empty-icon svg { width: 24px; height: 24px; }
+        .quote-empty h3 { margin: 0 0 6px; font-size: 15px; color: #eaf1ff; }
+        .quote-empty p { margin: 0; font-size: 12px; color: var(--text-muted); }
+
+        /* 仓库信息管理 */
+        .wi-toolbar {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .wi-select {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 5px; color: var(--text);
+            padding: 6px 9px; font-size: 12px; outline: none; max-width: 150px;
+        }
+        .wi-select:focus { border-color: var(--accent); }
+        .wi-toggle {
+            display: flex; align-items: center; gap: 5px;
+            font-size: 11px; color: var(--text-secondary); cursor: pointer;
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 5px; padding: 6px 10px; user-select: none;
+        }
+        .wi-toggle input { accent-color: #38bdf8; margin: 0; }
+        .wi-count { margin-left: auto; font-size: 11px; color: var(--text-muted); }
+        .wi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .wi-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 8px; padding: 14px 15px;
+            display: flex; flex-direction: column; gap: 9px;
+            transition: border-color 0.2s;
+        }
+        .wi-card:hover { border-color: rgba(56,189,248,0.4); }
+        .wi-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+        .wi-name { font-size: 14px; font-weight: 600; color: #f1f6ff; line-height: 1.35; }
+        .wi-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+        .wi-status {
+            font-size: 10px; flex-shrink: 0; padding: 2px 8px; border-radius: 10px;
+            color: #6ee7b7; background: rgba(16,185,129,0.12);
+            border: 1px solid rgba(16,185,129,0.28);
+        }
+        .wi-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+        .wi-tag {
+            font-size: 10px; padding: 1px 7px; border-radius: 3px;
+            color: var(--text-muted); background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .wi-tag.country { color: #7dd3fc; background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.22); }
+        .wi-tag.vendor { color: #c4b5fd; background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.2); }
+        .wi-note {
+            font-size: 11px; color: #fcd34d;
+            background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.22);
+            border-left: 3px solid #f59e0b; border-radius: 4px;
+            padding: 6px 9px; line-height: 1.5;
+        }
+        .wi-contacts { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+        .wi-contact {
+            font-size: 10.5px; color: #7dd3fc; text-decoration: none;
+            background: rgba(56,189,248,0.07); border: 1px solid rgba(56,189,248,0.18);
+            border-radius: 4px; padding: 2px 7px;
+            max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        .wi-contact:hover { background: rgba(56,189,248,0.16); }
+        .wi-contact-label { font-size: 10px; color: var(--text-muted); }
+        .wi-blocks { display: flex; flex-direction: column; gap: 6px; }
+        .wi-block {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 5px; overflow: hidden;
+        }
+        .wi-block.old { opacity: 0.6; }
+        .wi-block summary {
+            cursor: pointer; padding: 6px 10px;
+            font-size: 11px; font-weight: 600; color: var(--text-secondary);
+            list-style: none; display: flex; align-items: center; justify-content: space-between;
+        }
+        .wi-block summary::-webkit-details-marker { display: none; }
+        .wi-block summary::after { content: '+'; color: var(--text-muted); font-size: 13px; }
+        .wi-block[open] summary::after { content: '-'; }
+        .wi-block summary:hover { color: #eaf1ff; }
+        .wi-block.old summary { color: #fca5a5; }
+        .wi-block-body {
+            padding: 8px 10px 10px; border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 11.5px; color: #cbd5e1; line-height: 1.65;
+            white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto;
+        }
         .metric-card::after {
             content: '';
             position: absolute;
@@ -1248,22 +1374,62 @@
                 <iframe class="kb-frame" id="kbFrame" src="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH" title="计划知识库问答助手" loading="lazy"></iframe>
             </div>
 
-            <!-- 海外仓管理：登录入口汇总 -->
+            <!-- 海外仓管理：三子栏目 -->
             <div class="warehouse-panel" id="warehouse-section">
-                <div class="wh-head">
-                    <div>
-                        <div class="wh-title">海外仓系统登录入口</div>
-                        <div class="wh-sub" id="whSub">共 30 个在合作入口 · 按仓库/主体区分，共用系统入口会重复出现</div>
+                <div class="wh-tabs">
+                    <button class="wh-tab active" data-whtab="portal">海外仓门户 <span class="tab-count" id="tabPortalCount">32</span></button>
+                    <button class="wh-tab" data-whtab="quotes">报价单管理 <span class="tab-count">待补</span></button>
+                    <button class="wh-tab" data-whtab="info">仓库信息管理 <span class="tab-count" id="tabInfoCount">67</span></button>
+                </div>
+
+                <!-- 子栏目 1：海外仓门户 -->
+                <div class="wh-pane active" id="whtab-portal">
+                    <div class="wh-head">
+                        <div>
+                            <div class="wh-title">海外仓系统登录入口</div>
+                            <div class="wh-sub" id="whSub">共 32 个在合作入口 · 按仓库/主体区分，共用系统入口会重复出现</div>
+                        </div>
+                    </div>
+                    <div class="wh-toolbar">
+                        <input class="wh-search" id="whSearch" type="text" placeholder="搜索仓库 / 区域 / 系统 / 网址">
+                        <div class="wh-regions" id="whRegions">
+                        </div>
+                    </div>
+                    <div class="wh-grid" id="whGrid">
+                    </div>
+                    <div class="wh-empty" id="whEmpty">没有匹配的海外仓入口</div>
+                </div>
+
+                <!-- 子栏目 2：报价单管理 -->
+                <div class="wh-pane" id="whtab-quotes">
+                    <div class="quote-empty">
+                        <div class="quote-empty-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                        </div>
+                        <h3>报价单管理建设中</h3>
+                        <p>后续上传各海外仓尾程 / 仓储报价单后，可在此按仓库、国家、渠道查询与对比。</p>
                     </div>
                 </div>
-                <div class="wh-toolbar">
-                    <input class="wh-search" id="whSearch" type="text" placeholder="搜索仓库 / 区域 / 系统 / 网址">
-                    <div class="wh-regions" id="whRegions">
+
+                <!-- 子栏目 3：仓库信息管理 -->
+                <div class="wh-pane" id="whtab-info">
+                    <div class="wh-head">
+                        <div>
+                            <div class="wh-title">仓库地址与联系方式</div>
+                            <div class="wh-sub">仅收录「在合作」仓库 · 详细地址正常显示，个人手机号 / 私人邮箱 / 联系人已脱敏</div>
+                        </div>
                     </div>
+                    <div class="wi-toolbar">
+                        <input class="wh-search" id="wiSearch" type="text" placeholder="搜索仓库 / 物流商 / 国家 / 城市 / 地址">
+                        <select class="wi-select" id="wiCountry"><option value="">全部国家</option></select>
+                        <select class="wi-select" id="wiArea"><option value="">全部区域</option></select>
+                        <select class="wi-select" id="wiVendor"><option value="">全部物流商</option></select>
+                        <label class="wi-toggle"><input type="checkbox" id="wiReturnOnly"> 含退仓地址</label>
+                        <span class="wi-count" id="wiCount"></span>
+                    </div>
+                    <div class="wi-grid" id="wiGrid"></div>
+                    <div class="wh-empty" id="wiEmpty">没有匹配的仓库信息</div>
                 </div>
-                <div class="wh-grid" id="whGrid">
-                </div>
-                <div class="wh-empty" id="whEmpty">没有匹配的海外仓入口</div>
             </div>
 
             <div class="footer">计划需求管理系统 · 供应链计划平台 &copy; 2026</div>
@@ -1565,6 +1731,9 @@
         }
         renderWarehouses();
 
+        // ===== 仓库信息管理数据（来自海外仓地址清单，已脱敏）=====
+        const WAREHOUSE_INFO = [{"no":"2","name":"永铭","country":"阿联酋","area":"","state":"","vendor":"永铭","u8":"AE-永铭仓","service":"退仓","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"退仓地址","text":"Address：Warehouse #03-GAN, Plot 597-842, DIP2, Dubai, UAE.\n收货电话+971****8075\n[联系人信息已隐去]","old":false}]},{"no":"3","name":"中运","country":"澳大利亚","area":"","state":"","vendor":"中运","u8":"AU-中运国际","service":"退仓，中转","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"中转地址：\n8 Yandiah Place, Castle Hill, NSW 2154\n[联系人信息已隐去]\n电话：047****0081","old":false},{"label":"退仓地址","text":"每批退仓需跟中运确认地址\n悉尼地址：27/35 sefton Rd Thornleigh NSW 2120\n[联系人信息已隐去]\n墨尔本地址：139 Keys Road, Moorabbin, VIC,3189,AU\n[联系人信息已隐去]\n电话：043****7592","old":false}]},{"no":"4","name":"千象盒子","country":"巴西","area":"","state":"","vendor":"千象盒子","u8":"BR-千象盒子","service":"巴西-美客多","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\n电话: 119****9196\n地址：R. Jussara, 510\n门牌号：17, Doca 17\n区域：Jardim Santa Cecília\n城市：São Paulo （Barueri - SP）\n邮编：06465-070","old":false}]},{"no":"5","name":"德国谷仓","country":"德国","area":"","state":"","vendor":"谷仓","u8":"DE-谷仓","service":"TIKTOK/temu","appointment":"","tailgate":"","contacts":["lager06@goodcang.com","reservation@goodcang.com"],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\nC/O Heinrich-Barth-Str. 18 53881 Euskirchen\n州/省/郡：Nordrhein Westfalen 城市：Euskirchen 邮编： 53881\n电话：+491****1404\n邮箱：lager06@goodcang.com，reservation@goodcang.com\n收货时段(当地时间):8:00-14：00（周一至周五）","old":false},{"label":"退仓地址","text":"[联系人信息已隐去]\nC/O Heinrich-Barth-Str. 18 53881 Euskirchen\n州/省/郡：Nordrhein Westfalen 城市：Euskirchen 邮编： 53881\n邮箱：lager06@goodcang.com，reservation@goodcang.com\n收货时段(当地时间):8:00-14：00（周一至周五）","old":false}]},{"no":"6","name":"加拿大谷仓","country":"加拿大","area":"","state":"","vendor":"谷仓","u8":"CA-谷仓","service":"TIKTOK/temu","appointment":"","tailgate":"","contacts":["APPT.CA@goodcang.com","reservation@goodcang.com"],"phones":["416-316-1028"],"notes":[],"blocks":[{"label":"收货地址","text":"多伦多3号仓\n[联系人信息已隐去]\n送仓地址：1055 Flagship Way, unit A, Pi\nckering ON, L1X 0P2\n州/省/郡:Ontario城市: Pickering邮编:L1X 0P2\n预约送仓邮箱：APPT.CA@goodcang.com\nreservation@goodcang.com\n送仓联系电话：416-316-1028","old":false},{"label":"退仓地址","text":"[联系人信息已隐去]\n收件地址：1055 Flagship Way, unit A, Pi\nckering ON, L1X 0P2\n州/省/郡：Ontario\n城市: Pickering\n邮编：L1X 0P2\nAPPT.CA@goodcang.com\nreservation@goodcang.com\n送仓联系电话：416-316-1028","old":false}]},{"no":"7","name":"NY","country":"美国","area":"美东","state":"纽约州","vendor":"自有仓","u8":"","service":"SC平台","appointment":"","tailgate":"","contacts":["kevin@ezink123.com"],"phones":["347-955-6656"],"notes":[],"blocks":[{"label":"收货地址","text":"140 58th Street BLDG B Unit 4E Brooklyn, NY 11220\n[联系人信息已隐去]\nTel:347-955-6656 or 718****6078\nEmail：[私人邮箱已隐去]， CC: kevin@ezink123.com.","old":false}]},{"no":"8","name":"NJ","country":"美国","area":"美东","state":"新泽西","vendor":"自有仓","u8":"","service":"SC平台","appointment":"","tailgate":"","contacts":["kevin@ezink123.com"],"phones":["347-955-6656"],"notes":[],"blocks":[{"label":"收货地址","text":"Warehouse's Company Name: A2B Express Logistics\naddress:107 Trumbull ST,Building D2 Elizabeth NJ 07206\n9:00AM - 4:00PM MONDAY-FRIDAY\n[联系人信息已隐去]\nTel:347-955-6656 or 718****6078\nEmail：[私人邮箱已隐去]， CC: kevin@ezink123.com.","old":false}]},{"no":"9","name":"PNP","country":"美国","area":"美西","state":"加州","vendor":"PNP","u8":"US-PNP仓","service":"SC平台","appointment":"邮件预约","tailgate":"否","contacts":["ops@pignpats.com","acc@pignpats.com","PNP-OPS@unitedwayusa.com","AdamYow@unitedwayusa.com"],"phones":["626-631-0405"],"notes":["2025/9/30后送仓启用","2025/9/30前送仓用,2025/10/1始停用"],"blocks":[{"label":"收货地址","text":"PNP 2号仓地址：(2025/9/30后送仓启用）\nPNP C/O UFL\n16000 Phoenix Dr City of Industry, CA 91745\nEmail: ops@pignpats.com & acc@pignpats.com\n[联系人信息已隐去]\n9:00AM - 5:00PM MONDAY-FRIDAY\nTel: 626-631-0405","old":false},{"label":"曾用已停地址","text":"PNP 1号仓地址： ：（2025/9/30前送仓用,2025/10/1始停用）\nPIG N PAT LOGISTICS\naddress：5353 E Slauson Ave, Commerce, CA 90040\nEmail:PNP-OPS@unitedwayusa.com & AdamYow@unitedwayusa.com\n[联系人信息已隐去]\nTel: 626-631-0405","old":true}]},{"no":"10","name":"联宇仓","country":"美国","area":"美西","state":"加州","vendor":"联宇仓","u8":"US-联宇仓","service":"SC平台","appointment":"","tailgate":"","contacts":[],"phones":["+1-909-600-6588"],"notes":[],"blocks":[{"label":"收货地址","text":"电话：+1-909-600-6588\nLinkW Technology Logistics Inc.- 盈仓科技\n14650 Meyer Canyon Dr, Fontana, CA 92336","old":false}]},{"no":"11","name":"谷仓-美西地址","country":"美国","area":"美西","state":"加州","vendor":"谷仓","u8":"US-谷仓美西","service":"TIKTOK/temu","appointment":"","tailgate":"","contacts":["APPT.CA@Elogistic.com","reservation@goodcang.com"],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\n地址1：地址：C/O 13725 Pipeline Ave,Chino,CA,91710\n州/省/郡：California\n预约送仓邮箱:APPT.CA@Elogistic.com、reservation@goodcang.com\n收货时段(当地时间):9:30-18：00（周一至周五）","old":false},{"label":"退仓地址","text":"[联系人信息已隐去]\n地址1：地址：C/O 13725 Pipeline Ave,Chino,CA,91710\n州/省/郡：California\n预约送仓邮箱:APPT.CA@Elogistic.com、reservation@goodcang.com\n收货时段(当地时间):9:30-18:00（周一至周五）","old":false}]},{"no":"12","name":"谷仓-美东地址","country":"美国","area":"美东","state":"新泽西","vendor":"谷仓","u8":"US-谷仓美东","service":"TIKTOK/temu","appointment":"","tailgate":"","contacts":["APPT@Elogistic.com","reservation@goodcang.com"],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"收件地址：1170 Florence Columbus Rd, Gate( 102-125), Fieldsboro, NJ 08505\n[联系人信息已隐去]\n联系方式：APPT@Elogistic.com\nreservation@goodcang.com\n收货时段(当地时间):9:30-18：00（周一至周五）","old":false},{"label":"退仓地址","text":"1170 Florence Columbus Rd, Gate( 102-125), Fieldsboro, NJ 08505\n[联系人信息已隐去]\n联系方式：APPT@Elogistic.com\nreservation@goodcang.com\n收货时段(当地时间):9:30-18：00（周一至周五）","old":false}]},{"no":"13","name":"谷仓-美南地址","country":"美国","area":"美南","state":"佐治亚州","vendor":"谷仓","u8":"","service":"TIKTOK/temu","appointment":"","tailgate":"","contacts":["APPT.GA@Elogistic.com","reservation@goodcang.com"],"phones":[],"notes":["2025/10/21更新","2025/10/21始停用"],"blocks":[{"label":"收货地址","text":"亚特兰大5号仓（2025/10/21更新）\nC/O 7915 White Road, Building 100\nAustell\nGeorgia\n30168\n州/省/郡：Georgia\n城市：Austell\n邮编：30168","old":false},{"label":"退仓地址","text":"C/O 240 The Bluffs Austell GA 30168\n[联系人信息已隐去]\n联系方式：APPT.GA@Elogistic.com\nreservation@goodcang.com\n收货时段(当地时间):8:30-16：30（周一至周五）","old":false},{"label":"曾用已停地址","text":"亚特兰大1号仓（2025/10/21始停用）\n收件地址：C/O 240 The Bluffs Austell GA 30168\n[联系人信息已隐去]\n联系方式：APPT.GA@Elogistic.com\nreservation@goodcang.com\n收货时段(当地时间):8:30-16：30（周一至周五）","old":true}]},{"no":"14","name":"云仓","country":"美国","area":"美西","state":"加州","vendor":"云仓","u8":"","service":"VC","appointment":"","tailgate":"","contacts":["fulfillmentcenter@spotterio.com"],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"地址：1204 N Miller St. Unit A, Anaheim, CA 92806\n预约送货可联系 fulfillmentcenter@spotterio.com、mailto:fulfillmentcenter@spotterio.com\n预约邮件内容包括：SPT#，预约送仓时间，箱数，总数量，送仓地址即可\n1. 海柜投递的话，云仓只接受drop off（落柜卸载）模式进行投递，需要在投递前提前48h发送邮件预约送货时间,若由货代安排送柜,请叮嘱货代送柜前48小时联系海外仓。\n2. 卡派投递，同样需在投递48h发送预约邮件","old":false}]},{"no":"15","name":"谷仓地址","country":"墨西哥","area":"","state":"","vendor":"谷仓","u8":"","service":"墨西哥-美客多","appointment":"","tailgate":"","contacts":["reservation@goodcang.com"],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\n\"C/O AV Lago de Guadalupe Km 1.5, Poblado San Mateo Tecoloapa, Atizapan de Zaragoza , Estado de México, C.P. 52920\n州/省/郡：Atizapan de Zaragoza 城市：Estado de México\n邮编：52920}\" 预约送仓邮箱:[私人邮箱已隐去]、reservation@goodcang.com\n收货时段(当地时间):9:00-14：00（周一至周五）","old":false},{"label":"退仓地址","text":"[联系人信息已隐去]\n\"C/O AV Lago de Guadalupe Km 1.5, Poblado San Mateo Tecoloapa, Atizapan de Zaragoza , Estado de México, C.P. 52920\n州/省/郡：Atizapan de Zaragoza 城市：Estado de México\n邮编：52920}\" 预约送仓邮箱:[私人邮箱已隐去]、reservation@goodcang.com\n收货时段(当地时间):9:00-14：00（周一至周五）","old":false}]},{"no":"16","name":"千象盒子","country":"墨西哥","area":"","state":"","vendor":"千象盒子","u8":"MX-千象盒子","service":"一件代发","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\n区县：Cerrito\n详细地址：Calz. de Guadalupe 277 B5\n门牌号：Parque delta\n邮编：54879\n城市：Cuautitlán\n州：mexico\n电话：556****4679","old":false}]},{"no":"17","name":"Pivotal Impartment Limited","country":"英国","area":"","state":"","vendor":"Pivotal Impartment Limited","u8":"UK-UK仓","service":"SC平台","appointment":"","tailgate":"","contacts":["office@pivotalimp.com","Siokeong.lo@pivotalimp.com"],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\n公司名：Pivotal Impartment Ltd\n地址：Unit 5-6 Downing Road West Meadows Industrial Estate Derby DE21 6HA\n預約入庫郵件:office@pivotalimp.com\nCC:Siokeong.lo@pivotalimp.com\n联系电话：077****8826","old":false},{"label":"退仓地址","text":"[联系人信息已隐去]\n公司名：Pivotal Impartment Ltd\n地址：Unit 5-6 Downing Road West Meadows Industrial Estate Derby DE21 6HA\n联系电话：077****8826","old":false},{"label":"取货地址","text":"[联系人信息已隐去]\n公司名：Pivotal Impartment Ltd\n地址：Unit 5-6 Downing Road West Meadows Industrial Estate Derby DE21 6HA\n联系电话：077****8826","old":false}]},{"no":"18","name":"Pivotal Impartment Limited","country":"英国","area":"","state":"","vendor":"Pivotal Impartment Limited","u8":"UK-UK仓","service":"VC平台","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\n收货地址：Unit 5-6 Downing Road West Meadows Industrial Estate Derby DE21 6HA\n联系电话：+44（0）795****6953\n[联系人信息已隐去]\n收货地址：Pivotal Impartment Ltd Unit 5-6 Downing Road West Meadows Industrial Estate Derby DE21 6HA\n联系电话：+44（0）795****6953","old":false},{"label":"退仓地址","text":"VC-退回地址：\nIvan-GPC\nPivotal Impartment Limited\n地址：Unit 5-6 Downing Road West Meadows Industrial Estate Derby DE21 6HA\nTel: +44（0）782****3356","old":false},{"label":"取货地址","text":"收货地址：地址：Unit 5-6 Downing Road West Meadows Industrial Estate Derby DE21 6HA\n联系电话：+44（0）795****6953","old":false}]},{"no":"19","name":"DEC","country":"德国","area":"","state":"","vendor":"自有仓","u8":"","service":"SC/VC平台","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\n地址：Schubertstr. 62\n15234 Frankfurt Oder\nGermany\nTel: 017****1694","old":false}]},{"no":"20","name":"卓逊航德国","country":"德国","area":"","state":"","vendor":"卓逊航","u8":"DE-卓逊航仓","service":"SC平台","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"公司：Osportech GmbH|\n发件人：OST-客户标识\n街道：Erlenweg 6\n邮编：64665\n城市：Alsbach-Haehnlein\n国家：Germany\n电话：01515 3362017\n邮箱 [私人邮箱已隐去]","old":false}]},{"no":"21","name":"APS法国","country":"法国","area":"","state":"","vendor":"APS","u8":"FR-EU法国仓","service":"SC平台","appointment":"","tailgate":"","contacts":["Service@apslogistics.fr","yuxiu.wang@apslogistics.fr","operation@apslogistics.fr"],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"SINTEX-APS Logistics\n地址：2 rue Galilée, ZAC de la Villette aux Aulnes\n邮编：77290 城市：MITRY MORY TEL:078****2219 ZHANG\n邮箱：Service@apslogistics.fr , 抄送yuxiu.wang@apslogistics.fr , operation@apslogistics.fr","old":false},{"label":"退仓地址","text":"NEWCREST-APS Logistics\n地址：2 rue Galilée, ZAC de la Villette aux Aulnes\n邮编：77290\n城市：MITRY MORY\nTEL:078****2219 ZHANG","old":false},{"label":"取货地址","text":"NEWCREST-APS Logistics\n地址：2 rue Galilée, ZAC de la Villette aux Aulnes\n邮编：77290\n城市：MITRY MORY\nTEL:078****2219 ZHANG","old":false}]},{"no":"22","name":"西班牙","country":"西班牙","area":"","state":"","vendor":"西班牙","u8":"ES-T9仓","service":"","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\nCALLE HELENA RUBISTEIN 4 , 28906 GETAFE MADRID","old":false},{"label":"退仓地址","text":"[联系人信息已隐去]\nCALLE HELENA RUBISTEIN 4 , 28906 GETAFE MADRID","old":false},{"label":"取货地址","text":"[联系人信息已隐去]\nCALLE HELENA RUBISTEIN 4 , 28906 GETAFE MADRID","old":false}]},{"no":"24","name":"APS法国","country":"法国","area":"","state":"","vendor":"APS","u8":"FR-EU法国仓","service":"VC平台","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"APS Logistics-VC SINTEX\n地址：2 rue Galilée, ZAC de la Villette aux Aulnes\n邮编：77290\n城市：MITRY MORY\nTEL:078****2219 ZHANG","old":false},{"label":"退仓地址","text":"退仓地址：（名字区分）\n地址：2 rue Galilée, ZAC de la Villette aux Aulnes\n邮编：77290\n城市：MITRY MORY\nTEL:078****2219 ZHANG","old":false},{"label":"取货地址","text":"APS Logistics-VC SINTEX\n地址：2 rue Galilée, ZAC de la Villette aux Aulnes\n邮编：77290\n城市：MITRY MORY\nTEL:078****2219 ZHANG","old":false}]},{"no":"27","name":"英国谷仓","country":"英国","area":"","state":"","vendor":"谷仓","u8":"UK-谷仓","service":"TIKTOK/temu","appointment":"","tailgate":"","contacts":["bhx23booking@supersmartservice.co.uk","reservation@goodcang.com","ukcontainerbooking02@supersmartservice.co.uk"],"phones":[],"notes":["2025/10/10更新","2025/10/9通知已停用"],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\n伯明翰23号仓（2025/10/10更新）\n地址：Super Smart Service 363，Distribution Centre GB, Castle Donington, East Midlands DE74 2HL\n州/省/郡：Leicestershire\n城市：Castle Donington\n邮编： DE74 2HL\n邮箱：bhx23booking@supersmartservice.co.uk\nreservation@goodcang.com\n收货时段(当地时间):9:00-15:30（周一至周五）","old":false},{"label":"退仓地址","text":"[联系人信息已隐去]\nC/O Unit 3, Six Business Park,Coneybury Road,Worcester,United Kingdom,WR4 0AD\n州/省/郡：Worcestershire 城市：Worcester邮编：WR4 0AD\n收货时段(当地时间):9:00-15：00（周一至周五）","old":false},{"label":"曾用已停地址","text":"伯明翰15号仓（2025/10/9通知已停用）\nC/O Unit 3, Six Business Park,Coneybury Road,Worcester,United Kingdom,WR4 0AD\n州/省/郡：Worcestershire 城市：Worcester邮编：WR4 0AD\n收货时段(当地时间):9:00-15：00（周一至周五）\n电话：+440****5942\n邮箱：ukcontainerbooking02@supersmartservice.co.uk，reservation@goodcang.com","old":true}]},{"no":"28","name":"法国谷仓","country":"法国","area":"","state":"","vendor":"谷仓","u8":"FR-谷仓","service":"TIKTOK/temu","appointment":"","tailgate":"","contacts":["prealerte@is-logistic.com","reservation@goodcang.com"],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"FRVI-2[法国2号仓]：C/O 7 rue de la Demi-lune，60440 Nanteuil le Haudouin!\n州/台/郡:Oie(所属大区:0ise)k:Nateuil Le Haidoui邮编:60440\n[联系人信息已隐去]\n联系电话：067****8395\n联系邮箱：prealerte@is-logistic.com/ reservation@goodcang.com","old":false}]},{"no":"29","name":"马来西亚仓库地址","country":"马来西亚","area":"","state":"","vendor":"自有仓","u8":"","service":"SC平台","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"祥细地址: 16 Jalan Aman Perdana 6J/Ku5, Taman Aman Perdana, 41050 Klang Selangor West Malaysia\n国家名：Malaysia\n电话：013****1133\n[联系人信息已隐去]","old":false}]},{"no":"30","name":"马来西亚仓库地址","country":"马来西亚","area":"","state":"","vendor":"自有仓","u8":"","service":"SC平台","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"12, LORONG SG PULOH 7/KU6,\nKAWASAN PERINDUSTRIAN SG PULOH,\n42100 KLANG. SELANGOR.\n电话：011****1982\nchen yuping","old":false}]},{"no":"33","name":"加拿大美通","country":"加拿大","area":"","state":"","vendor":"美通","u8":"CA-美通仓","service":"SC平台","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"地址：3379 Tudor Gate, Mississauga, Ontario, L5L 3C7\n邮编： L5L 3C7\n电话：416****7239\n[联系人信息已隐去]","old":false}]},{"no":"34","name":"日本乐天仓\n（易可达）","country":"日本","area":"","state":"","vendor":"谷仓","u8":"JP-易可达仓","service":"SC平台","appointment":"","tailgate":"","contacts":[],"phones":["048-420-9682"],"notes":[],"blocks":[{"label":"收货地址","text":"谷仓易可达仓地址：\nC/O 埼玉県上尾市緑丘3-4-22\n州/省/郡： 埼玉県\n城市：東京\n邮编：362-0015\n[联系人信息已隐去]\n电话：048-420-9682","old":false}]},{"no":"35","name":"浩易仓（新地址）\n通川仓","country":"日本","area":"","state":"","vendor":"浩易仓","u8":"JP-通川仓","service":"SC平台","appointment":"","tailgate":"","contacts":[],"phones":["048-290-8729"],"notes":[],"blocks":[{"label":"收货地址","text":"地址：〒334-0074 埼玉県川口市江戸2-1-13\n电话：048-290-8729\n[联系人信息已隐去]","old":false}]},{"no":"36","name":"卓逊航日本海外仓","country":"日本","area":"","state":"","vendor":"卓逊航","u8":"JP-卓逊航仓","service":"包逆算补货/VC补货","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"地址：〒273-0017 千葉県船橋市西浦3-1-3 3階\n[联系人信息已隐去]\n电话： 080****1801","old":false},{"label":"退仓地址","text":"竞品：\n地址：〒283-0811 千葉県東金市台方９０５−３\n[联系人信息已隐去]\n电话：047****8621","old":false}]},{"no":"37","name":"鱼米","country":"日本","area":"","state":"","vendor":"鱼米","u8":"JP-鱼米国际仓","service":"TIKTOK/temu","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"346-0114\n埼玉県久喜市菖蒲町上栢間3104-1\n[联系人信息已隐去]\n邮箱：[私人邮箱已隐去]；[私人邮箱已隐去]","old":false},{"label":"退仓地址","text":"346-0114\n埼玉県久喜市菖蒲町上栢間3104-1\n[联系人信息已隐去]\n邮箱：[私人邮箱已隐去]；[私人邮箱已隐去]","old":false},{"label":"曾用已停地址","text":"346-0114\n埼玉県久喜市菖蒲町上栢間3104-1\n[联系人信息已隐去]\n邮箱：[私人邮箱已隐去]；[私人邮箱已隐去]","old":true}]},{"no":"39","name":"永铭","country":"沙特","area":"","state":"","vendor":"永铭","u8":"SA-永铭仓","service":"退仓","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"退仓地址","text":"Name ：Barkat-90072\nPhone number ：059****8296\nCity ：Riyadh\nStreet ：Haroon ul Rashid\nArea ： Al Mashal","old":false}]},{"no":"40","name":"易速菲","country":"泰国","area":"","state":"","vendor":"易速菲","u8":"TH-易速菲仓","service":"TIKTOK/temu","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"泰文：1049/10 พระเทพรัตนโมรี6 ถนนประชาพัฒนา แขวงทับยาว เขตลาดกระบัง กรุงเทพมหานคร 10520\nPhone:095****2247\nLINE :vip890\n[联系人信息已隐去]\n英文： 1049/10 Phra Thep Rattanamori 6 Pracha Phatthana Road, Thap Yao Subdistrict, Lat Krabang District, Bangkok 10520\nPhone:095****2247\nLINE :vip890\n[联系人信息已隐去]\n邮编：10520\n收货时间：泰国当地时间8：00-11：30 13：00-16：30","old":false},{"label":"曾用已停地址","text":"曾用Phone:082****8980","old":true}]},{"no":"42","name":"EFFI仓","country":"德国","area":"","state":"","vendor":"EFFI仓","u8":"DE-EFFI仓","service":"暂未启动","appointment":"","tailgate":"","contacts":["chen.zheng@effiflow-gmbh.de","le.liu@effiflow-gmbh.de"],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"公司名： Effi Flow Internationale GmbH\n[联系人信息已隐去]\n收货地址：Heinz-Bäcker-Straße 33， Tor 4-6\n城市：Essen\n邮编：45356\n国家：Germany\n收货电话：016****1915\n预约卸货位邮箱：chen.zheng@effiflow-gmbh.de\nle.liu@effiflow-gmbh.de","old":false}]},{"no":"43","name":"AU-谷仓","country":"澳大利亚","area":"","state":"","vendor":"谷仓","u8":"AU-谷仓","service":"TIKTOK/temu","appointment":"","tailgate":"","contacts":["sydney@hotmai.com","reservation@goodcang.com","inbound.syd2@everfast.au"],"phones":[],"notes":["2026-12-17更新退货及竞品收货地址"],"blocks":[{"label":"收货地址","text":"AUSY-2[悉尼2号仓]：\n[联系人信息已隐去]\n地址：\"C/O 2B/246 Miller Road Villawood\n州/省/郡： New South Wales\n城市：Villawood\n邮编：2163 }\"\n联系电话：+614****9998\n联系邮箱：elogistic sydney@hotmai.com/ reservation@goodcang.com\n工作时间（当地时间）：工作日：8:00-16:30（午休时间12:00-12：30，周末不上班）\n收货时间（当地时间）：空运/快递/铁运散货：8:00-15:30\n铁运/海运整柜：8:00-14:00\nAU-3[墨尔本3号仓] （取消不用）：\n[联系人信息已隐去]\n地址：42-62 Pound Road West, Dandenong South VIC 3175\n联系电话：+614****5918","old":false},{"label":"退仓地址","text":"2026-12-17更新退货及竞品收货地址：\n[联系人信息已隐去]\n地址：P.O. Box 218 ，Georges Hall NSW 2198\n城市（City）：Georges Hall\n省/州（State）：NSW\n邮编：2198\n国家：Australia / 澳大利亚\ninbound.syd2@everfast.au\n+614****9998","old":false},{"label":"曾用已停地址","text":"曾用退货地址：2026-12-17前\n[联系人信息已隐去]\nC/0 PO BOX84 Villawood NSW2163\n联系电话：+614****9998\n联系邮箱：elogistic sydney@hotmai.com/ reservation@goodcang.com\n工作时间（当地时间）：工作日：8:00-16:30（午休时间12:00-12：30，周末不上班）\n收货时间（当地时间）：空运/快递/铁运散货：8:00-15:30\n铁运/海运整柜：8:00-14:00","old":true}]},{"no":"44","name":"ES-谷仓","country":"西班牙","area":"","state":"","vendor":"谷仓","u8":"ES-谷仓","service":"TIKTOK/temu","appointment":"","tailgate":"","contacts":["CC.reservation@goodcang.com"],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\n地址：Calle de S. Dalmacio, 17 Villaverde, 28021 Madrid；\n城市：Madrid；邮编：28021\n联系邮箱：[私人邮箱已隐去]，CC.reservation@goodcang.com\n工作时间（当地时间）：工作日：9:30-19:00（午休时间14:00-15:00，周末不上班）\n收货时间（当地时间）：空运/快递/铁运散货：9:30-16:00\n铁运/海运整柜：9:30-15:00","old":false},{"label":"退仓地址","text":"[联系人信息已隐去]\n地址：Calle de S. Dalmacio, 17 Villaverde, 28021 Madrid；\n城市：Madrid；邮编：28021\n联系邮箱：[私人邮箱已隐去]，CC.reservation@goodcang.com\n工作时间（当地时间）：工作日：9:30-19:00（午休时间14:00-15:00，周末不上班）\n收货时间（当地时间）：空运/快递/铁运散货：9:30-16:00\n铁运/海运整柜：9:30-15:00","old":false}]},{"no":"45","name":"IT-谷仓","country":"意大利","area":"","state":"","vendor":"谷仓","u8":"IT-谷仓","service":"TIKTOK/temu","appointment":"","tailgate":"","contacts":["milan1@goodcang.com"],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\nVIA DANTE ALIGHIERI 3, SAN PIETRO MOSEZZO, NOVARA 28060\n州/省/郡：Novara\n城市：San Pietro Mosezzo\n邮编：28060\n联系邮箱：milan1@goodcang.com\n联系电话：+393****4988\n工作时间（当地时间）：工作日：8:00-17:00（午休时间12:00-13:00，周末不上班）","old":false},{"label":"退仓地址","text":"[联系人信息已隐去]\nVIA DANTE ALIGHIERI 3, SAN PIETRO MOSEZZO, NOVARA 28060\n州/省/郡：Novara\n城市：San Pietro Mosezzo\n邮编：28060\n联系邮箱：milan1@goodcang.com\n联系电话：+393****4988\n工作时间（当地时间）：工作日：8:00-17:00（午休时间12:00-13:00，周末不上班）","old":false},{"label":"曾用已停地址","text":"[联系人信息已隐去]\nVia Dante Alighieri, 31,28060 San Pietro Mosezzo NO\n州/省/郡：Novara 城市：San Pietro Mosezzo 邮编：28060\n联系邮箱：milan1@goodcang.com\n联系电话：+393****3645\n工作时间（当地时间）：工作日：8:00-17:00（午休时间12:00-13:00，周末不上班）\n收货时间（当地时间）：空运/快递/铁运散货：9:00-16:00\n铁运/海运整柜：8:00-15:30","old":true}]},{"no":"46","name":"JH","country":"意大利","area":"","state":"","vendor":"JH","u8":"IT-JH仓","service":"退货","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\n地址：VIA PALINA 76 SABBIO CHIESE 25070 BRESCIA\n电话：328****3905\n邮箱：[私人邮箱已隐去]","old":false},{"label":"退仓地址","text":"[联系人信息已隐去]\n地址：VIA PALINA 76 SABBIO CHIESE 25070 BRESCIA\n电话：328****3905\n邮箱：[私人邮箱已隐去]","old":false}]},{"no":"47","name":"万盟","country":"新加坡","area":"","state":"","vendor":"万盟","u8":"SG-万盟仓","service":"退货","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"新加坡海外仓地址\n地址：21 TUAS AVE 11 -3rd floor（end of road by cargo lift to 3rd floor）\n城市省都写singapore\n邮编S639085\n[联系人信息已隐去]\n电话：964****6806","old":false},{"label":"退仓地址","text":"新加坡海外仓地址\n地址：21 TUAS AVE 11 -3rd floor（end of road by cargo lift to 3rd floor）\n城市省都写singapore\n邮编S639085\n[联系人信息已隐去]\n电话：964****6806","old":false},{"label":"曾用已停地址","text":"新加坡海外仓地址\n地址：1 SOON LEE STREET 02-23 PIONEER CENTRE, Singapore 627605\n[联系人信息已隐去]\n电话：964****6806","old":true}]},{"no":"48","name":"Bayview","country":"加拿大","area":"","state":"","vendor":"Bayview","u8":"CA-Bayview","service":"退货+SC平台","appointment":"","tailgate":"","contacts":[],"phones":["647 787 3218","(647) 787-3218","+1 (647) 966-5798"],"notes":["2026/4/1更新"],"blocks":[{"label":"收货地址","text":"2026/4/1更新：\n国内发货固定收货地址：\n[联系人信息已隐去]\n地址：6790 columbus road, Mississauga, Ontario, L5T 2G1\n邮箱：[私人邮箱已隐去]\n联系电话：647 787 3218\nReceiving Hours:Monday–Friday: 10:00 AM – 4:00 PM","old":false},{"label":"退仓地址","text":"墨盒升级类产品、办公室用品，照相机类体积小产品、竞品退仓地址：\n[联系人信息已隐去]\n公司：Bayview Warehouse Inc.\n地址：295 High Tech Road Unit #3, Richmond Hill, ON, L4B 0A3\n邮箱：[私人邮箱已隐去]\n联系电话：(647) 787-3218\n新品体积大(如空净大）的产品退仓地址（2026/4/1更新）：\n[联系人信息已隐去]\n地址：6790 columbus road, Mississauga, Ontario, L5T 2G1\n邮箱：[私人邮箱已隐去]\n联系电话：647 787 3218\nReceiving Hours:Monday–Friday: 10:00 AM – 4:00 PM","old":false},{"label":"曾用已停地址","text":"[联系人信息已隐去]\n地址：160 Carrier Drive Etobicoke, ON M9W 0A9\n邮箱：[私人邮箱已隐去]\n联系电话：+1 (647) 966-5798\nReceiving Hours:Monday–Friday: 10:00 AM – 4:00 PM","old":true}]},{"no":"49","name":"德速","country":"加拿大","area":"","state":"","vendor":"德速","u8":"","service":"退货/发回美国","appointment":"","tailgate":"","contacts":[],"phones":["647-467-4247","416-821-2564"],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\n地址:A2-350 Hunter's Valley Rd, Kleinburg, ON L4H 3N5.\nTEL：647-467-4247","old":false},{"label":"退仓地址","text":"[联系人信息已隐去]\n地址：5106 Timberlea Blvd, Mississauga, ON L4W 2S5\n电话：416-821-2564","old":false}]},{"no":"51","name":"万盟-美中","country":"美国","area":"美中","state":"亚利桑那","vendor":"万盟","u8":"US-万盟仓-美中","service":"一件代发/SC","appointment":"邮件预约","tailgate":"否","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"地址：7408 W Detroit St, Suite 170 Chandler\n州：AZ\n城市：Chandler\n邮编：85226\n[联系人信息已隐去]\n联系电话：480****0229\n邮箱：[私人邮箱已隐去]、[私人邮箱已隐去]","old":false}]},{"no":"54","name":"派速捷美东02仓（NJ02）","country":"美国","area":"美东","state":"新泽西","vendor":"派速捷","u8":"US-派速捷-美东","service":"TIKTOK/temu","appointment":"","tailgate":"","contacts":["cntr-booking@pj-logistics.com"],"phones":["609-405-0989"],"notes":["2025/11/4通知启用"],"blocks":[{"label":"收货地址","text":"美东02仓（NJ02）（2025/11/4通知启用）\nWarehouse Code：NJ02\nwarehouse address: 280 Daniels Way, Unit1(Dock #1-10) Burington NJ 08016\nPIC: Evan\nTEL：609-405-0989\n邮箱：cntr-booking@pj-logistics.com\n仓库上班时间：早上9点-下午5点（可视情况加班）","old":false}]},{"no":"56","name":"派速捷美西10仓（LA10）主力仓","country":"美国","area":"美西","state":"加州","vendor":"派速捷","u8":"","service":"TIKTOK/temu","appointment":"","tailgate":"","contacts":["cntr-booking@pj-logistics.com","congli@pj-logistics.com"],"phones":["571-346-9663","626-427-5118"],"notes":["2026-6-1始启用","2026-5-15通知2026-5-31始停用"],"blocks":[{"label":"收货地址","text":"2026-6-1始启用\nWarehouse Code：美西LA10\n地址：9375 Alabama Street, Redlands, CA 92374\nPIC:PJ-ZHYZY\nTel：571-346-9663\n邮箱：cntr-booking@pj-logistics.com\n仓库上班时间：周一至周五09：00-17:00","old":false},{"label":"曾用已停地址","text":"2026-3-5始启用（2026-5-15通知2026-5-31始停用）\nWarehouse Code：美西LA04\nwarehouse address:3534 Philadelphia St chino ca 91710\nPIC:MING\nTel：626****3129\n邮箱：cntr-booking@pj-logistics.com\n仓库上班时间：周一至周五09：00-17:00\n美西04仓（LA04）主力仓仓库名称地址：3534 Philadelphia St chino ca 91710仓库负责人及联系方式：丛莉\n626-427-5118邮箱：congli@pj-logistics.com、\ncntr-booking@pj-logistics.com仓库上班时间：09：00-17:00","old":true}]},{"no":"60","name":"美通墨西哥仓","country":"墨西哥","area":"","state":"","vendor":"美通","u8":"MX-美通","service":"退仓/一件代发/CS","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"墨西哥美通地址：\n地址1：Manzana 008, 54990 Tultepec, State of Mexico\n[联系人信息已隐去]\n电话：+525****0865\n省/州：Tultepec\n城市：Mexico\n邮编： 54990","old":false}]},{"no":"97","name":"IN-FDK仓","country":"印度","area":"德里","state":"德里","vendor":"飞得快","u8":"IN-FDK仓","service":"一件代发，退货换标，大货中转及相关增值服务","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"地址1：：KHASRA NO.50/6/1, (2-3), 6/2(1-16) VILLAGE BIJWASAN, 地址2：NEAR HOLI CHOWK\n[联系人信息已隐去]","old":false},{"label":"取货地址","text":"地址1：：KHASRA NO.50/6/1, (2-3), 6/2(1-16) VILLAGE BIJWASAN, 地址2：NEAR HOLI CHOWK\n[联系人信息已隐去]","old":false}]},{"no":"98","name":"IN-FDK仓","country":"印度","area":"孟买","state":"孟买","vendor":"飞得快","u8":"IN-FDK仓","service":"一件代发，退货换标，大货中转及相关增值服务","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"Rakesh\nMobile +829****5245 Address:- Phase- 2 Gala 1 Survey No. 25/1, 27/2/A Elkunde Village, Sonale Gram panchayat Bhiwandi 421302\nCity：Mumbai\nState：Maharashtra","old":false},{"label":"取货地址","text":"Rakesh\nMobile +829****5245 Address:- Phase- 2 Gala 1 Survey No. 25/1, 27/2/A Elkunde Village, Sonale Gram panchayat Bhiwandi 421302\nCity：Mumbai\nState：Maharashtra","old":false}]},{"no":"99","name":"ENFI","country":"墨西哥","area":"","state":"","vendor":"ENFI","u8":"","service":"中转/一件代发","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\n收货地址：Dr. Valenzuela 67, TS729 Doctores, Cuauhtémoc, 06720 Ciudad de México, CDMX\n[联系人信息已隐去]","old":false},{"label":"退仓地址","text":"[联系人信息已隐去]\n收货地址：Dr. Valenzuela 67, TS729 Doctores, Cuauhtémoc, 06720 Ciudad de México, CDMX\n[联系人信息已隐去]","old":false}]},{"no":"102","name":"永利八达通","country":"美国","area":"美西","state":"","vendor":"永利八达通","u8":"US-永利八达通","service":"SC/VC平台","appointment":"","tailgate":"","contacts":["cathywong@8dt.com","aping2024@8dt.com","wangzhe5013@8dt.com","metaneocust2@8dt.com","metaneocust1@8dt.com","inbound@8dt.com","outbound@8dt.com","metaneousa@8dt.com","zhengxinying@8dt.com","dyf@8dt.com"],"phones":["909-581-9808"],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\n地址：9210 Charles Smith Ave, Rancho Cucamonga, CA, 91730\n电话：909-581-9808\n[联系人信息已隐去]\naping2024@8dt.com\nwangzhe5013@8dt.com\nmetaneocust2@8dt.com\nmetaneocust1@8dt.com\ninbound@8dt.com\noutbound@8dt.com\nmetaneousa@8dt.com\nzhengxinying@8dt.com\ndyf@8dt.com","old":false}]},{"no":"108","name":"Anmei Group-CA01\n（美西1号仓）","country":"美国","area":"CORONA","state":"CORONA","vendor":"安美","u8":"US-安美 美西","service":"一件代发","appointment":"","tailgate":"","contacts":["ANMEI_Receiving@an-cang.com","ANMEI_Fulfillment@an-cang.com","Mikefang@an-cang.com","fan@an-cang.com","Dan@an-cang.com"],"phones":["909-786-0166"],"notes":[],"blocks":[{"label":"收货地址","text":"地址：1161 OLYMPIC DRIVE, CORONA CA 92881\n仓库名称：Anmei Group-CA01\n[联系人信息已隐去]\nTel: 909-786-0166 x 103\n邮箱：ANMEI_Receiving@an-cang.com ANMEI_Fulfillment@an-cang.com\nMikefang@an-cang.com fan@an-cang.com Dan@an-cang.com","old":false},{"label":"退仓地址","text":"CA01 TeamTel: 909-786-0166 x 103\n1161 OLYMPIC DRIVE, CORONA CA 92881","old":false},{"label":"取货地址","text":"CA01 TeamTel: 909-786-0166 x 103\n1161 OLYMPIC DRIVE, CORONA CA 92881","old":false}]},{"no":"111","name":"纬狮（元速）","country":"墨西哥","area":"","state":"","vendor":"纬狮（元速）","u8":"","service":"中转","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"公司名：APLUS LOGISTICS SA DE CV\n邮编：54605\n国家：México\n州省：México\n城市：Tepotzotlán\n区县：Tepotzotlán\n详细地址：Libramiento Sur del Barrio de Texcacoa No.12\n[联系人信息已隐去]\n电话：553****8846\n上班时间：周一至周五8:30-18:30，周六8:00-14:00","old":false}]},{"no":"112","name":"卓逊航墨西哥海外仓","country":"墨西哥","area":"","state":"","vendor":"卓逊航","u8":"MX-卓逊航仓","service":"中转","appointment":"","tailgate":"","contacts":[],"phones":["791 111 0990"],"notes":[],"blocks":[{"label":"收货地址","text":"[联系人信息已隐去]\n电话1：791 111 0990\n[联系人信息已隐去]\n电话2：558****3454\n地址：Autopista Mexico-Queretaro, Km. 39.5 Mz-1 L-6, Industrial Xhala, 54714 Cuautitlán Izcalli, Méx.（Bodega 2）","old":false}]},{"no":"113","name":"万盟-美东","country":"美国","area":"美东","state":"马萨诸塞州","vendor":"万盟","u8":"US-万盟仓-美东","service":"升级","appointment":"邮件预约","tailgate":"否","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"美东麻萨诸塞州MA二仓（代码USMA002）\n地址：123 Washington St,Suite206\n州：Massachusetts（MA）\n城市：Holliston\n邮编：01746\n[联系人信息已隐去]\n联系电话：351****5434\n邮箱：[私人邮箱已隐去]","old":false}]},{"no":"114","name":"EU-FBA不可售退仓-Monica","country":"德国","area":"","state":"","vendor":"AISTAR Systems UG (haftungsbeschränkt)","u8":"","service":"贴标；中转；包装","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"BirkhofstraBe 13a,41564 Kaarst，","old":false}]},{"no":"115","name":"MY-易速菲2仓","country":"马来西亚","area":"","state":"","vendor":"易速菲","u8":"","service":"一件代发","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"2026/7/1通知，马来2仓爆仓，改用4仓\nLot 478B, JALAN RAJA BUSU, Kg Sungai Rambai, Batu 12, 42600 Jenjarom, Selangor\n电话：601****7196\n[联系人信息已隐去]\n邮编：42600","old":false}]},{"no":"116","name":"MY-易速菲4仓","country":"马来西亚","area":"","state":"","vendor":"易速菲","u8":"","service":"一件代发","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"马来04仓地址：\n电话: 014****9649\n城市: Shah Alam\n区: Kampung Baru Subang\n州: Selangor Darul Ehsan\n详情: 35A, Jalan 2C , Kampung Baru Subang , 40150 Shah Alam\n邮编: 40150\n[联系人信息已隐去]","old":false},{"label":"退仓地址","text":"马来04仓地址\n电话: 014****9649\n城市: Shah Alam\n区: Kampung Baru Subang\n州: Selangor Darul Ehsan\n详情: 35A, Jalan 2C , Kampung Baru Subang , 40150 Shah Alam\n邮编: 40150\n[联系人信息已隐去]","old":false}]},{"no":"117","name":"PH-易速菲8仓","country":"菲律宾","area":"","state":"","vendor":"易速菲","u8":"","service":"一件代发","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"B19 FedCor Compound Brgy. Ibayo Marilao Bulacan\n(Behind SM Marilao)\n电话：091****8173\n[联系人信息已隐去]\n邮编：3019","old":false}]},{"no":"117","name":"KR-博洋","country":"韩国","area":"","state":"","vendor":"博洋","u8":"","service":"中转","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"YST仓库\n인천광역시 중구 축항대로296번길 172 “NKG물류센터 1번창고(YST창고)”\n우편번호:22343\n박종건팀장 010****5209\nAJU托盘 上班时间周一到周五上午9：00-12：00，13：00-17：30 ，周六周天休息","old":false}]},{"no":"118","name":"BR-源信达","country":"巴西","area":"","state":"","vendor":"源信达","u8":"","service":"中转/一件代发","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"上门取件地址：\nR. Savério Valente, 559, Bloco C box 128 - Parque Nações Unidas / São Paulo - SP\n[联系人信息已隐去]\n邮编：02996-120\nwhatsapp号码：+55 (11) 95410-3913\n退货地址：\nR. Savério Valente, 559, Bloco C box 128 - Parque Nações Unidas / São Paulo - SP\n[联系人信息已隐去]\n邮编：02996-120\nwhatsapp号码：+55 (11) 95410-3913","old":false}]},{"no":"119","name":"BR-元利","country":"巴西","area":"","state":"","vendor":"元利","u8":"","service":"中转/一件代发","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"Recipient：Camila\nCell Phone:+551****1386\nAvenida Caminho do Mar, número 3115, em Rudge Ramos, São Bernardo do Campo, é 09623-030\nCEP:096****1000","old":false}]},{"no":"120","name":"BR-迹域","country":"巴西","area":"","state":"","vendor":"威世（迹域）","u8":"","service":"中转/一件代发","appointment":"","tailgate":"","contacts":["yep@jiyulogistics.cn","y@jiyulogistics.cn","season@jiyulogistics.cn"],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"1）整柜发货按新仓地址：（2026/9/17通知增加）\n名字：FC LDTA（2仓）（JIYU2仓）\n地址：R. Newton Prado, 633 - Bom Retiro\n街道： Centro\n州：SP\n城市：sao paulo\n工作电话：（11）982****3457\n预约送仓邮箱: yep@jiyulogistics.cn\ny@jiyulogistics.cn\nseason@jiyulogistics.cn\n邮编：01127-000\n2）散货按原仓地址（巴西仓）：\n名字：Sam\n地址：R LIBERO BADARO,501 sala 601\n街道： Centro Histórico\n州：（两个字母）SP\n城市：sao paulo\n工作电话：（11位）（11）968****3280\n预约送仓邮箱: yep@jiyulogistics.cn\ny@jiyulogistics.cn\nseason@jiyulogistics.cn\n邮编：（8位）010****9000","old":false},{"label":"退仓地址","text":"名字：Sam JY-YZY\n地址：R LIBERO BADARO,501 sala 601\n街道： Centro Histórico\n州：（两个字母）SP\n城市：sao paulo\n工作电话：（11位）（11）968****3280\n邮编：（8位）010****9000","old":false}]},{"no":"121","name":"CA-派送翼","country":"巴西","area":"","state":"","vendor":"派送翼","u8":"","service":"退仓","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"DOCK 5 - 11420 Blacksmith Pl, Richmond, BC V7A 4X1","old":false}]},{"no":"","name":"KR-宝辰云仓","country":"韩国","area":"","state":"","vendor":"宝辰云仓","u8":"KR-宝辰云仓","service":"退仓","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"退仓地址","text":"[联系人信息已隐去]\n电话号：010****1173\n邮政编码：10048\n地址：경기도 김포시 양촌읍 황금로127번길 198（SINTEX）","old":false}]},{"no":"","name":"DE-卓世仓","country":"韩国","area":"","state":"","vendor":"卓世仓","u8":"DE-卓世仓","service":"中转","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"德国公司名称：NEXT GB-Logistik GmbH\n地址：Heinrich-Hertz-Straße 46， 47445 Moers，Germany\n[联系人信息已隐去]","old":false}]},{"no":"","name":"利保通","country":"日本","area":"","state":"","vendor":"利保通","u8":"","service":"退仓","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"地址：埼玉県朝霞市溝沼 855\n邮编：351-0023\n联系电话：080****0824\n[联系人信息已隐去]","old":false},{"label":"退仓地址","text":"2026/10/8新增仓库\n地址:千葉県四街道市中台614-25 1階\n邮编:284-0037\n[联系人信息已隐去]\n电话:043****2892","old":false}]},{"no":"","name":"芯宏","country":"阿根廷","area":"","state":"","vendor":"芯宏","u8":"","service":"中转","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"阿根廷新仓地址：Perito moreno 1155，Canning ,provincia de Buenos Aires\n邮编：1804\n附上园区内详细地址:（lote 7 puerta 1 y 2,espacio nova )\n[联系人信息已隐去]\n电话：+549****6816","old":false}]},{"no":"","name":"盈捷（鸿泰信）","country":"巴西","area":"","state":"","vendor":"盈捷（鸿泰信）","u8":"","service":"中转","appointment":"","tailgate":"","contacts":[],"phones":[],"notes":[],"blocks":[{"label":"收货地址","text":"地址：Av. Gupe, 9791 - Galpão 4, Doca 103-110 - Jardim Belval, Barueri - SP\n邮编：06422-120\n[联系人信息已隐去]\n电话：119****4597","old":false}]}];
+
         // 业务域筛选
         const filterBar = document.getElementById('filterBar');
         const filterName = document.getElementById('filterName');
@@ -1630,7 +1799,7 @@
             knowledgeSection.classList.toggle('visible', domain === '知识库');
             warehouseSection.classList.toggle('visible', isWarehouse);
             filterName.textContent = domain;
-            filterCount.textContent = isWarehouse ? WAREHOUSES.length + ' 个登录入口'
+            filterCount.textContent = isWarehouse ? '3 个子栏目'
                 : domain === '知识库' ? '1 个问答助手'
                 : count + ' 个模块';
             filterBar.classList.add('visible');
@@ -1643,6 +1812,109 @@
         document.querySelectorAll('[data-domain-filter]').forEach(el => {
             el.addEventListener('click', () => applyDomainFilter(el.dataset.domainFilter));
         });
+        // ===== 海外仓管理 · 子栏目切换 =====
+        const whPanes = Array.from(document.querySelectorAll('.wh-pane'));
+        document.querySelectorAll('.wh-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.wh-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const name = tab.dataset.whtab;
+                whPanes.forEach(pn => pn.classList.toggle('active', pn.id === 'whtab-' + name));
+                if (name === 'portal') applyWhFilter();
+                if (name === 'info') renderWarehouseInfo();
+            });
+        });
+
+        // ===== 仓库信息管理渲染 =====
+        const wiGrid = document.getElementById('wiGrid');
+        const wiEmpty = document.getElementById('wiEmpty');
+        const wiSearch = document.getElementById('wiSearch');
+        const wiCountry = document.getElementById('wiCountry');
+        const wiArea = document.getElementById('wiArea');
+        const wiVendor = document.getElementById('wiVendor');
+        const wiReturnOnly = document.getElementById('wiReturnOnly');
+        const wiCount = document.getElementById('wiCount');
+
+        function wiEsc(v) {
+            return String(v == null ? '' : v)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function wiFillSelect(el, values, label) {
+            const cur = el.value;
+            el.innerHTML = '<option value="">' + label + '</option>' +
+                values.map(v => '<option value="' + wiEsc(v) + '">' + wiEsc(v) + '</option>').join('');
+            el.value = values.includes(cur) ? cur : '';
+        }
+        wiFillSelect(wiCountry, Array.from(new Set(WAREHOUSE_INFO.map(w => w.country))).sort(), '全部国家');
+        wiFillSelect(wiVendor, Array.from(new Set(WAREHOUSE_INFO.map(w => w.vendor).filter(Boolean))).sort(), '全部物流商');
+        document.getElementById('tabPortalCount').textContent = WAREHOUSES.length;
+        document.getElementById('tabInfoCount').textContent = WAREHOUSE_INFO.length;
+
+        function wiSyncAreas() {
+            const c = wiCountry.value;
+            const areas = Array.from(new Set(WAREHOUSE_INFO.filter(w => !c || w.country === c)
+                .map(w => w.area).filter(Boolean))).sort();
+            wiFillSelect(wiArea, areas, '全部区域');
+        }
+        wiSyncAreas();
+
+        function renderWarehouseInfo() {
+            wiSyncAreas();
+            const kw = wiSearch.value.trim().toLowerCase();
+            const c = wiCountry.value, a = wiArea.value, v = wiVendor.value;
+            const ret = wiReturnOnly.checked;
+            let n = 0;
+            const html = WAREHOUSE_INFO.filter(w => {
+                if (c && w.country !== c) return false;
+                if (a && w.area !== a) return false;
+                if (v && w.vendor !== v) return false;
+                if (ret && !w.blocks.some(b => b.label === '退仓地址')) return false;
+                if (kw) {
+                    const hay = [w.name, w.country, w.area, w.state, w.vendor, w.u8,
+                        w.service, w.appointment, ...w.contacts].join(' ').toLowerCase() +
+                        ' ' + w.blocks.map(b => b.text).join(' ').toLowerCase();
+                    if (!hay.includes(kw)) return false;
+                }
+                return true;
+            }).map(w => {
+                n++;
+                const tags = ['<span class="wi-tag country">' + wiEsc(w.country) + '</span>'];
+                if (w.area && w.area !== w.country) tags.push('<span class="wi-tag">' + wiEsc(w.area) + '</span>');
+                if (w.state && w.state !== w.area) tags.push('<span class="wi-tag">' + wiEsc(w.state) + '</span>');
+                if (w.vendor) tags.push('<span class="wi-tag vendor">' + wiEsc(w.vendor) + '</span>');
+                if (w.u8) tags.push('<span class="wi-tag">U8: ' + wiEsc(w.u8) + '</span>');
+                const notes = w.notes.map(x => '<div class="wi-note">生效提示：' + wiEsc(x) + '</div>').join('');
+                let contacts = '';
+                if (w.contacts.length || w.phones.length) {
+                    contacts = '<div class="wi-contacts"><span class="wi-contact-label">企业联系：</span>' +
+                        w.contacts.map(e => '<a class="wi-contact" href="mailto:' + wiEsc(e) + '">' + wiEsc(e) + '</a>').join('') +
+                        w.phones.map(t => '<span class="wi-contact">' + wiEsc(t) + '</span>').join('') + '</div>';
+                }
+                const blocks = w.blocks.map((b, i) =>
+                    '<details class="wi-block' + (b.old ? ' old' : '') + '"' + (i === 0 && !b.old ? ' open' : '') + '>' +
+                    '<summary>' + wiEsc(b.label) + '</summary>' +
+                    '<div class="wi-block-body">' + wiEsc(b.text) + '</div></details>'
+                ).join('');
+                return '<div class="wi-card">' +
+                    '<div class="wi-head"><div><div class="wi-name">' + wiEsc(w.name) + '</div>' +
+                    (w.service ? '<div class="wi-sub">服务：' + wiEsc(w.service) + '</div>' : '') + '</div>' +
+                    '<span class="wi-status">在合作</span></div>' +
+                    '<div class="wi-tags">' + tags.join('') + '</div>' +
+                    notes + contacts +
+                    (blocks ? '<div class="wi-blocks">' + blocks + '</div>' : '') +
+                    '</div>';
+            }).join('');
+            wiGrid.innerHTML = html;
+            wiEmpty.classList.toggle('visible', n === 0);
+            wiCount.textContent = '显示 ' + n + ' / ' + WAREHOUSE_INFO.length + ' 个仓库';
+        }
+        renderWarehouseInfo();
+        [wiSearch, wiCountry, wiArea, wiVendor, wiReturnOnly].forEach(el => {
+            el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', renderWarehouseInfo);
+        });
+
         document.getElementById('filterClear').addEventListener('click', clearDomainFilter);
 
         // 导航与快捷按钮：平滑滚动 + 高亮（同时清除业务域筛选）
