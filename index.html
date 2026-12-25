@@ -2508,7 +2508,7 @@
             }
             if (e.data.type === 'kb_resize' && e.data.view === 'quotes') {
                 const qf = document.getElementById('quoteFrame');
-                if (qf) qf.style.height = Math.max(420, Math.min(5000, Number(e.data.height) || 520)) + 'px';
+                if (qf) qf.style.height = Math.max(520, Math.min(1600, Number(e.data.height) || 520)) + 'px';
                 return;
             }
             if (e.data.type === 'kb_model_info') {
