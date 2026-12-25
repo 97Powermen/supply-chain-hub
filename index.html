@@ -2253,10 +2253,13 @@
             });
         });
 
-        // 回到主页按钮：滚动后出现
-        const backHomeBtn = document.getElementById('backHome');
-        window.addEventListener('scroll', function() {
-            backHomeBtn.classList.toggle('visible', window.scrollY > 300);
+        // 回到主页按钮：滚动后出现（元素在脚本之后，等 DOM 解析完成再绑定）
+        window.addEventListener('DOMContentLoaded', function() {
+            const backHomeBtn = document.getElementById('backHome');
+            if (!backHomeBtn) return;
+            window.addEventListener('scroll', function() {
+                backHomeBtn.classList.toggle('visible', window.scrollY > 300);
+            });
         });
     </script>
 
