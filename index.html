@@ -319,7 +319,10 @@
             gap: 12px;
             margin-bottom: 12px;
         }
-        .metric-grid.domains { margin-bottom: 18px; }
+        .metric-grid.domains {
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            margin-bottom: 18px;
+        }
 
         .metric-card {
             background: var(--card-bg);
@@ -928,6 +931,7 @@
         @media (max-width: 1180px) {
             .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .metric-grid.domains { grid-template-columns: repeat(4, minmax(0, 1fr)); }
             .chart-row { grid-template-columns: 1fr; }
             .wh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
@@ -935,7 +939,7 @@
             .sidebar { display: none; }
             .main-wrap { margin-left: 0; }
             .wh-tabs { display: flex; }
-            .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .metric-grid, .metric-grid.domains { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .module-grid { grid-template-columns: 1fr; }
             .wh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .content { padding: 16px 14px 0; }
@@ -1002,7 +1006,12 @@
             <button class="nav-item" data-domain-filter="知识库">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                 知识库
-                <span class="nav-count">0</span>
+                <span class="nav-count" id="navKbCount">0</span>
+            </button>
+            <button class="nav-item" data-domain-filter="搜一搜">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                搜一搜
+                <span class="nav-count">问答</span>
             </button>
             <button class="nav-item" data-domain-filter="海外仓管理">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -1188,7 +1197,14 @@
                         <span class="metric-label">知识库</span>
                         <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
                     </div>
-                    <div class="metric-value">0</div>
+                    <div class="metric-value" id="metricKbCount">0</div>
+                </div>
+                <div class="metric-card tone-cyan clickable" data-domain-filter="搜一搜" style="--bar:100%">
+                    <div class="metric-top">
+                        <span class="metric-label">搜一搜</span>
+                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+                    </div>
+                    <div class="metric-value">1</div>
                 </div>
                 <div class="metric-card tone-green clickable" data-domain-filter="海外仓管理" style="--bar:100%">
                     <div class="metric-top">
@@ -1472,16 +1488,28 @@
                 </div>
             </section>
 
-            <!-- 知识库：问答助手内嵌 -->
+            <!-- 知识库：文档上传与管理 -->
             <div class="kb-panel" id="knowledge-section">
                 <div class="kb-head">
                     <div>
-                        <div class="kb-title">计划知识库 · 智能问答</div>
-                        <div class="kb-sub">支持查询备货方案、补货方案、产品分类与尾程费用等规范，可选「智能问答」或「仅检索」模式</div>
+                        <div class="kb-title">计划知识库 · 文档管理</div>
+                        <div class="kb-sub">上传或粘贴产品备货方案、海外仓补货方案、公司产品分类、尾程费用等文档，保存后可在「搜一搜」中检索与问答</div>
                     </div>
-                    <a class="kb-open" href="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH" target="_blank" rel="noopener">新窗口打开 ↗</a>
+                    <a class="kb-open" href="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH&view=docs" target="_blank" rel="noopener">新窗口打开 ↗</a>
                 </div>
-                <iframe class="kb-frame" id="kbFrame" src="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH" title="计划知识库问答助手" loading="lazy"></iframe>
+                <iframe class="kb-frame" id="kbFrame" src="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH&view=docs" title="计划知识库文档管理" loading="lazy"></iframe>
+            </div>
+
+            <!-- 搜一搜：知识库问答检索入口 -->
+            <div class="kb-panel" id="search-section">
+                <div class="kb-head">
+                    <div>
+                        <div class="kb-title">搜一搜 · 计划知识库问答</div>
+                        <div class="kb-sub">选择知识库范围，支持「智能问答（调大模型）」与「仅检索（不调大模型）」两种模式，快速查找备货、补货、产品分类与尾程费用资料</div>
+                    </div>
+                    <a class="kb-open" href="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH&view=qa" target="_blank" rel="noopener">新窗口打开 ↗</a>
+                </div>
+                <iframe class="kb-frame" id="searchFrame" src="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH&view=qa" title="计划知识库搜一搜" loading="lazy"></iframe>
             </div>
 
             <!-- 海外仓管理：三子栏目 -->
@@ -1851,6 +1879,7 @@
         const allCards = Array.from(document.querySelectorAll('.module-card'));
         const allSections = Array.from(document.querySelectorAll('.module-section'));
         const knowledgeSection = document.getElementById('knowledge-section');
+        const searchSection = document.getElementById('search-section');
         const warehouseSection = document.getElementById('warehouse-section');
         const whSearch = document.getElementById('whSearch');
         let whCards = Array.from(document.querySelectorAll('.wh-card'));
@@ -1895,7 +1924,8 @@
             overseas: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
             globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
             quote: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>',
-            info: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'
+            info: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+            search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>'
         };
         const DOMAIN_ICONS = {
             '备货与补货': 'replenish',
@@ -1903,6 +1933,7 @@
             '仓储与监控': 'warehouse',
             '成本与测算': 'cost',
             '知识库': 'book',
+            '搜一搜': 'search',
             '海外仓管理': 'overseas'
         };
         function setPageHeading(title, sub, iconKey) {
@@ -1920,6 +1951,7 @@
             allCards.forEach(c => c.style.display = '');
             allSections.forEach(s => s.style.display = '');
             knowledgeSection.classList.remove('visible');
+            searchSection.classList.remove('visible');
             warehouseSection.classList.remove('visible');
             filterBar.classList.remove('visible');
             document.querySelectorAll('[data-domain-filter]').forEach(el => el.classList.remove('selected'));
@@ -1947,10 +1979,12 @@
                 s.style.display = visible ? '' : 'none';
             });
             knowledgeSection.classList.toggle('visible', domain === '知识库');
+            searchSection.classList.toggle('visible', domain === '搜一搜');
             warehouseSection.classList.toggle('visible', isWarehouse);
             filterName.textContent = domain;
             filterCount.textContent = isWarehouse ? '3 个子栏目'
-                : domain === '知识库' ? '1 个问答助手'
+                : domain === '知识库' ? '文档管理入口'
+                : domain === '搜一搜' ? '1 个问答助手'
                 : count + ' 个模块';
             setPageHeading(domain, '计划需求管理系统 · ' + domain + ' · ' + filterCount.textContent, DOMAIN_ICONS[domain] || 'dashboard');
             filterBar.classList.add('visible');
@@ -1959,6 +1993,17 @@
             });
             filterBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
+
+        // 接收知识库 iframe 回传的文档数，同步侧栏与指标卡
+        window.addEventListener('message', function(e) {
+            if (e.origin !== 'https://planning-kb-88151.app.workbuddy.host') return;
+            if (!e.data || e.data.type !== 'kb_docs_count') return;
+            const n = Number(e.data.count) || 0;
+            const nav = document.getElementById('navKbCount');
+            const met = document.getElementById('metricKbCount');
+            if (nav) nav.textContent = n;
+            if (met) met.textContent = n;
+        });
 
         document.querySelectorAll('[data-domain-filter]').forEach(el => {
             el.addEventListener('click', () => applyDomainFilter(el.dataset.domainFilter));
