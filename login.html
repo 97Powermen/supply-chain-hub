@@ -37,16 +37,17 @@
             z-index: 0;
         }
 
-        /* ===== 主卡片 ===== */
+        /* ===== 主卡片（单栏居中） ===== */
         .auth-card {
             position: relative;
             z-index: 1;
-            width: min(1060px, 100%);
-            display: grid;
-            grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+            width: min(452px, 100%);
+            padding: 42px 38px 32px;
             border-radius: 18px;
             border: 1px solid rgba(120, 172, 244, 0.16);
-            background: #08111f;
+            background:
+                linear-gradient(165deg, rgba(36, 84, 146, 0.50) 0%, rgba(13, 28, 52, 0.55) 34%, rgba(8, 17, 31, 0.96) 70%),
+                #08111f;
             box-shadow: 0 34px 90px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.04);
             overflow: hidden;
         }
@@ -58,126 +59,43 @@
             70% { transform: translateX(-3px); }
         }
 
-        /* ===== 左：品牌与概览 ===== */
-        .auth-left {
-            position: relative;
-            padding: 34px 34px 24px;
-            background:
-                linear-gradient(155deg, rgba(36, 84, 146, 0.55) 0%, rgba(15, 34, 62, 0.52) 44%, rgba(8, 17, 31, 0) 100%);
-        }
+        /* ===== 品牌块（居中） ===== */
+        .brand-block { display: flex; flex-direction: column; align-items: center; text-align: center; }
         .brand-mark {
-            width: 46px; height: 46px;
-            border-radius: 12px;
+            width: 50px; height: 50px;
+            border-radius: 13px;
             display: flex; align-items: center; justify-content: center;
             background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(37, 99, 235, 0.16));
             border: 1px solid rgba(56, 189, 248, 0.42);
             box-shadow: 0 0 26px rgba(56, 189, 248, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.1);
             color: #93dcff;
         }
-        .brand-mark svg { width: 24px; height: 24px; }
+        .brand-mark svg { width: 26px; height: 26px; }
         .brand-title {
             margin-top: 20px;
-            font-size: 27px; font-weight: 700; letter-spacing: 0.6px;
+            font-size: 27px; font-weight: 700; letter-spacing: 0.8px;
             color: #eef5ff;
             text-shadow: 0 2px 18px rgba(56, 189, 248, 0.18);
         }
         .brand-sub {
-            margin-top: 9px;
-            font-size: 9.5px; line-height: 1.75;
+            margin-top: 10px;
+            font-size: 9.5px; line-height: 1.8;
             letter-spacing: 2.2px;
             color: #5d7392;
             text-transform: uppercase;
-            max-width: 300px;
+        }
+        .auth-divider {
+            height: 1px;
+            margin: 28px 0 24px;
+            background: linear-gradient(90deg, transparent, rgba(120, 172, 244, 0.22), transparent);
         }
 
-        /* 统计卡 */
-        .stat-row {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 10px;
-            margin-top: 26px;
-        }
-        .stat-card, .stat-wide {
-            background: rgba(11, 27, 50, 0.72);
-            border: 1px solid rgba(120, 172, 244, 0.13);
-            border-radius: 9px;
-            text-align: center;
-            padding: 11px 6px 9px;
-        }
-        .stat-wide { grid-column: 1 / -1; padding: 12px 8px 10px; }
-        .stat-num {
-            font-size: 21px; font-weight: 700; line-height: 1.15;
-            font-variant-numeric: tabular-nums;
-            background: linear-gradient(180deg, #a8e6ff, #3fb6f0);
-            -webkit-background-clip: text; background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: #5cc9f2;
-        }
-        .stat-num.green {
-            background: linear-gradient(180deg, #b6f7d4, #34d399);
-            -webkit-background-clip: text; background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: #4ade80;
-        }
-        .stat-label {
-            margin-top: 5px;
-            font-size: 10.5px;
-            color: #7c93b1;
-            letter-spacing: 0.3px;
-        }
-
-        .brand-desc {
-            margin-top: 18px;
-            font-size: 11.5px; line-height: 1.8;
-            color: #8ea6c4;
-        }
-
-        /* 功能格子 */
-        .feat-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            margin-top: 16px;
-        }
-        .feat {
-            display: flex; align-items: flex-start; gap: 9px;
-            padding: 10px 11px;
-            background: rgba(10, 23, 43, 0.62);
-            border: 1px solid rgba(120, 172, 244, 0.12);
-            border-radius: 10px;
-            transition: border-color 0.2s, background 0.2s;
-        }
-        .feat:hover { border-color: rgba(56, 189, 248, 0.32); background: rgba(13, 31, 56, 0.72); }
-        .feat-ico { flex: none; color: #5cc9f2; margin-top: 1px; }
-        .feat-ico svg { width: 17px; height: 17px; }
-        .feat-title { font-size: 12.5px; font-weight: 600; color: #d9e7fa; line-height: 1.35; }
-        .feat-desc { margin-top: 3px; font-size: 10.5px; color: #6b85a5; line-height: 1.5; }
-
-        .brand-foot {
-            margin-top: 16px;
-            font-size: 10.5px;
-            color: #556e8c;
-            letter-spacing: 0.2px;
-        }
-
-        /* ===== 右：登录表单 ===== */
-        .auth-right {
-            padding: 44px 42px 38px;
-            border-left: 1px solid rgba(120, 172, 244, 0.10);
-            background: linear-gradient(180deg, rgba(10, 20, 36, 0.66), rgba(6, 13, 24, 0.92));
-            display: flex; flex-direction: column; justify-content: center;
-        }
-        .auth-mini { display: none; align-items: center; gap: 10px; margin-bottom: 22px; }
-        .auth-mini .brand-mark { width: 34px; height: 34px; border-radius: 9px; }
-        .auth-mini .brand-mark svg { width: 18px; height: 18px; }
-        .auth-mini-title { font-size: 15px; font-weight: 700; color: #eef5ff; letter-spacing: 0.4px; }
-        .auth-mini-sub { font-size: 9px; letter-spacing: 1.6px; color: #5d7392; margin-top: 2px; }
-
-        .auth-title { font-size: 22px; font-weight: 700; color: #eef5ff; letter-spacing: 0.5px; }
+        /* ===== 登录表单 ===== */
+        .auth-title { font-size: 21px; font-weight: 700; color: #eef5ff; letter-spacing: 0.5px; }
         .auth-sub { margin-top: 7px; font-size: 11.5px; color: #7c93b1; }
 
         .field { position: relative; margin-top: 14px; }
-        .field:first-of-type { margin-top: 28px; }
+        .field:first-of-type { margin-top: 24px; }
         .field-ico {
             position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
             color: #5d7da3; pointer-events: none;
@@ -283,12 +201,9 @@
         }
         .auth-version { margin-top: 6px; padding-left: 14px; font-size: 10.5px; color: #4a6180; }
 
-        /* ===== 响应式 ===== */
-        @media (max-width: 960px) {
-            .auth-card { grid-template-columns: 1fr; width: min(460px, 100%); }
-            .auth-left { display: none; }
-            .auth-right { border-left: none; padding: 34px 28px 30px; }
-            .auth-mini { display: flex; }
+        @media (max-width: 420px) {
+            .auth-card { padding: 34px 24px 26px; }
+            .brand-title { font-size: 24px; }
         }
     </style>
 </head>
@@ -296,8 +211,8 @@
 
     <div class="auth-card" id="authCard">
 
-        <!-- 左：品牌与概览 -->
-        <section class="auth-left">
+        <!-- 品牌块（居中） -->
+        <div class="brand-block">
             <div class="brand-mark">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 3v18h18"/>
@@ -306,138 +221,55 @@
             </div>
             <h1 class="brand-title">计划需求管理</h1>
             <div class="brand-sub">Demand Planning Hub<br>Supply Chain Planning Platform</div>
+        </div>
 
-            <div class="stat-row">
-                <div class="stat-card">
-                    <div class="stat-num">9</div>
-                    <div class="stat-label">功能模块</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-num">32</div>
-                    <div class="stat-label">海外仓入口</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-num green">16</div>
-                    <div class="stat-label">可用模型</div>
-                </div>
-                <div class="stat-wide">
-                    <div class="stat-num">126</div>
-                    <div class="stat-label">报价明细条数</div>
-                </div>
+        <div class="auth-divider"></div>
+
+        <!-- 登录表单 -->
+        <div class="auth-title">欢迎回来</div>
+        <div class="auth-sub">登录以进入计划需求管理工作台</div>
+
+        <form id="loginForm" autocomplete="off" novalidate>
+            <div class="field">
+                <span class="field-ico">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <input id="loginUser" type="text" placeholder="请输入账号" autocomplete="username" spellcheck="false" autofocus>
+            </div>
+            <div class="field">
+                <span class="field-ico">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input id="loginPass" type="password" placeholder="请输入密码" autocomplete="current-password">
+                <button class="eye-btn" id="eyeBtn" type="button" aria-label="显示密码" title="显示 / 隐藏密码">
+                    <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </button>
             </div>
 
-            <p class="brand-desc">
-                覆盖备货与补货、销售预测与达成、成本与测算、海外仓管理与计划知识库，把计划组日常要用的数据、工具和问答入口收在同一个工作台。
-            </p>
+            <div class="auth-err" id="loginErr" role="alert"></div>
 
-            <div class="feat-grid">
-                <div class="feat">
-                    <span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
-                    <div>
-                        <div class="feat-title">备货方案生成器</div>
-                        <div class="feat-desc">补货规则自动测算 · 可导出</div>
-                    </div>
-                </div>
-                <div class="feat">
-                    <span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-                    <div>
-                        <div class="feat-title">海外仓调配方案</div>
-                        <div class="feat-desc">类目 / 颜色 / 芯片匹配 · 呆滞优先</div>
-                    </div>
-                </div>
-                <div class="feat">
-                    <span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
-                    <div>
-                        <div class="feat-title">海外仓管理门户</div>
-                        <div class="feat-desc">32 个登录入口 · 报价单版本管理</div>
-                    </div>
-                </div>
-                <div class="feat">
-                    <span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
-                    <div>
-                        <div class="feat-title">销售预测与达成</div>
-                        <div class="feat-desc">周汇总 · 达成率与预测满足率</div>
-                    </div>
-                </div>
-                <div class="feat">
-                    <span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
-                    <div>
-                        <div class="feat-title">计划知识库问答</div>
-                        <div class="feat-desc">知识检索 + 大模型回答</div>
-                    </div>
-                </div>
-                <div class="feat">
-                    <span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
-                    <div>
-                        <div class="feat-title">成本测算与监控</div>
-                        <div class="feat-desc">新成本滚入 · 预估出货量测算</div>
-                    </div>
-                </div>
-            </div>
+            <button class="login-btn" id="loginBtn" type="submit">登 录</button>
+        </form>
 
-            <div class="brand-foot">另有：多主题配色 · 世界时钟 · 顶栏状态监测 · 单文件离线可用</div>
-        </section>
+        <div class="auth-links">
+            <a href="#" id="linkForgot">忘记密码</a>
+            <span>|</span>
+            <a href="#" id="linkSignup">注册账号</a>
+        </div>
 
-        <!-- 右：登录 -->
-        <section class="auth-right">
-            <div class="auth-mini">
-                <div class="brand-mark">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 3v18h18"/>
-                        <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/>
-                    </svg>
-                </div>
-                <div>
-                    <div class="auth-mini-title">计划需求管理</div>
-                    <div class="auth-mini-sub">DEMAND PLANNING HUB</div>
-                </div>
-            </div>
+        <div class="test-account" id="testAccount" title="点击填入测试账号">
+            <span>测试账号</span>
+            <code>test</code>
+            <span class="slash">/</span>
+            <code>test123456</code>
+        </div>
 
-            <div class="auth-title">欢迎回来</div>
-            <div class="auth-sub">登录以进入计划需求管理工作台</div>
-
-            <form id="loginForm" autocomplete="off" novalidate>
-                <div class="field">
-                    <span class="field-ico">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                    </span>
-                    <input id="loginUser" type="text" placeholder="请输入账号" autocomplete="username" spellcheck="false" autofocus>
-                </div>
-                <div class="field">
-                    <span class="field-ico">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    </span>
-                    <input id="loginPass" type="password" placeholder="请输入密码" autocomplete="current-password">
-                    <button class="eye-btn" id="eyeBtn" type="button" aria-label="显示密码" title="显示 / 隐藏密码">
-                        <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                        <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-                    </button>
-                </div>
-
-                <div class="auth-err" id="loginErr" role="alert"></div>
-
-                <button class="login-btn" id="loginBtn" type="submit">登 录</button>
-            </form>
-
-            <div class="auth-links">
-                <a href="#" id="linkForgot">忘记密码</a>
-                <span>|</span>
-                <a href="#" id="linkSignup">注册账号</a>
-            </div>
-
-            <div class="test-account" id="testAccount" title="点击填入测试账号">
-                <span>测试账号</span>
-                <code>test</code>
-                <span class="slash">/</span>
-                <code>test123456</code>
-            </div>
-
-            <div class="auth-status">
-                <span class="dot"></span>
-                <span>系统运行正常 · 登录后进入计划需求管理工作台</span>
-            </div>
-            <div class="auth-version">计划需求管理系统 · v2026.12</div>
-        </section>
+        <div class="auth-status">
+            <span class="dot"></span>
+            <span>系统运行正常 · 登录后进入计划需求管理工作台</span>
+        </div>
+        <div class="auth-version">计划需求管理系统 · v2026.12</div>
     </div>
 
     <script>
@@ -462,7 +294,7 @@
 
             function showErr(msg, tone) {
                 errBox.textContent = msg;
-                errBox.className = 'auth-err show' + (tone === 'info' ? ' info' : '');
+                errBox.className = 'auth-err' + (tone === 'info' ? ' info' : '');
             }
             function clearErr() {
                 errBox.textContent = '';
