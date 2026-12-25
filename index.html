@@ -1064,9 +1064,25 @@
             background: var(--card-bg); border: 1px solid var(--border);
             border-radius: 8px; padding: 14px 15px;
             display: flex; flex-direction: column; gap: 9px;
-            transition: border-color 0.2s;
+            position: relative; overflow: hidden;
+            transition: border-color 0.22s, background 0.22s, transform 0.22s, box-shadow 0.22s;
         }
-        .wi-card:hover { border-color: rgba(var(--accent-rgb),0.4); }
+        .wi-card:hover {
+            background: var(--card-bg-hover);
+            border-color: rgba(var(--accent-rgb), 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(var(--accent-strong-rgb), 0.14);
+        }
+        .wi-card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent-strong), transparent);
+            opacity: 0;
+            transition: opacity 0.22s;
+        }
+        .wi-card:hover::before { opacity: 1; }
         .wi-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
         .wi-name { font-size: 14px; font-weight: 600; color: var(--text-strong); line-height: 1.35; }
         .wi-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
