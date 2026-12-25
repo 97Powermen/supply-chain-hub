@@ -232,20 +232,21 @@
         }
 
         /* 浅色主题下固定亮色文字的对比度补偿 */
-        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .wi-note { color: #92400e; }
-        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .nav-subitem .tab-count.pending,
-        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .status-pill.dev,
-        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .tab-count.pending { color: #b45309; }
-        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .wi-block.old summary { color: #b91c1c; }
-        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .status-pill.online,
-        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .wi-status { color: #047857; }
-        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .wi-tag.vendor { color: #6d28d9; }
-        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .wi-tag.country,
-        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .wh-tag.region { color: var(--accent-text); }
-        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .module-card.dev { opacity: 0.92; }
-        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .topbar { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); }
-        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .theme-menu { box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16); }
-        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .sidebar { box-shadow: 1px 0 3px rgba(15, 23, 42, 0.04); }
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .wi-note { color: #92400e; }
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .nav-subitem .tab-count.pending,
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .status-pill.dev,
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .tab-count.pending { color: #b45309; }
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .wi-block.old summary { color: #b91c1c; }
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .status-pill.online,
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .wi-status { color: #047857; }
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .wi-tag.vendor { color: #6d28d9; }
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .wi-tag.country,
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .wh-tag.region { color: var(--accent-text); }
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .module-card.dev { opacity: 0.92; }
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .topbar { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); }
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .theme-menu,
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .pop-menu { box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16); }
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .sidebar { box-shadow: 1px 0 3px rgba(15, 23, 42, 0.04); }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -488,6 +489,85 @@
         .topbar-user {
             display: flex; align-items: center; gap: 8px;
             font-size: 12px; color: var(--text-secondary);
+            height: 28px; padding: 0 9px 0 3px;
+            border: 1px solid transparent; border-radius: 16px;
+            cursor: pointer; user-select: none;
+            transition: all 0.2s;
+        }
+        .topbar-user:hover, .topbar-user.open {
+            border-color: var(--border-light);
+            background: rgba(var(--overlay-rgb), 0.05);
+            color: var(--text-strong);
+        }
+        .topbar-user.open { border-color: var(--accent); }
+        .topbar-user .user-caret { width: 12px; height: 12px; opacity: 0.55; transition: transform 0.2s; }
+        .topbar-user.open .user-caret { transform: rotate(180deg); opacity: 0.9; }
+
+        /* ===== 顶栏通用浮层（系统状态 / 更新动态 / 用户） ===== */
+        .pop-wrap { position: relative; }
+        .pop-wrap .topbar-icon.open {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.14);
+        }
+        .pop-menu {
+            position: absolute;
+            top: calc(100% + 14px);
+            right: -8px;
+            width: 318px;
+            padding: 12px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(var(--accent-rgb), 0.06);
+            opacity: 0; visibility: hidden;
+            transform: translateY(-8px) scale(0.97);
+            transform-origin: top right;
+            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+            z-index: 300;
+            text-align: left;
+        }
+        .pop-menu.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        .pop-menu::before {
+            content: '';
+            position: absolute;
+            top: -6px; right: 20px;
+            width: 10px; height: 10px;
+            background: var(--panel-bg);
+            border-left: 1px solid var(--border-light);
+            border-top: 1px solid var(--border-light);
+            transform: rotate(45deg);
+        }
+        .pop-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 10px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+        .pop-title { font-size: 13px; font-weight: 700; color: var(--text-strong); letter-spacing: 0.2px; }
+        .pop-sub { font-size: 11px; color: var(--text-muted); }
+        .pop-action { background: transparent; border: 1px solid var(--border-light); border-radius: 6px; padding: 3px 10px; font-size: 11px; color: var(--text-secondary); cursor: pointer; font-family: inherit; }
+        .pop-action:hover { border-color: var(--accent); color: var(--accent); }
+        .pop-foot { font-size: 11px; color: var(--text-muted); padding: 8px 4px 2px; }
+        .status-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 4px; }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; background: var(--text-muted); }
+        .status-dot.ok { background: var(--green); box-shadow: 0 0 6px rgba(52, 211, 153, 0.5); }
+        .status-dot.warn { background: var(--amber); }
+        .status-body { min-width: 0; }
+        .status-label { font-size: 11.5px; color: var(--text-secondary); line-height: 1.4; }
+        .status-value { font-size: 12.5px; font-weight: 600; color: var(--text-strong); line-height: 1.45; margin-top: 1px; word-break: break-word; }
+        .update-menu { max-height: 430px; overflow-y: auto; }
+        .update-item { padding: 9px 8px; border-radius: 7px; }
+        .update-item:hover { background: rgba(var(--accent-rgb), 0.07); }
+        .update-item + .update-item { margin-top: 2px; }
+        .update-date { font-size: 10.5px; font-weight: 700; color: var(--accent-text); letter-spacing: 0.4px; }
+        .update-title { font-size: 12.5px; font-weight: 600; color: var(--text-strong); margin-top: 3px; line-height: 1.45; }
+        .update-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.55; }
+        .user-card { display: flex; align-items: center; gap: 12px; padding: 4px 4px 10px; }
+        .avatar.avatar-lg { width: 36px; height: 36px; font-size: 13px; }
+        .user-name { font-size: 13px; font-weight: 700; color: var(--text-strong); }
+        .user-role { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+        .user-divider { height: 1px; background: var(--border); margin: 0 0 6px; }
+        .user-item { display: flex; align-items: center; width: 100%; padding: 9px 8px; background: transparent; border: none; border-radius: 7px; text-align: left; font-size: 12.5px; color: var(--text-secondary); cursor: pointer; font-family: inherit; transition: background 0.16s, color 0.16s; }
+        .user-item:hover { background: rgba(var(--accent-rgb), 0.09); color: var(--text-strong); }
+        .user-item + .user-item { margin-top: 2px; }
+        @media (max-width: 640px) {
+            .pop-menu { right: -42px; width: 276px; }
         }
 
         /* ===== 主题切换浮层 ===== */
@@ -1457,16 +1537,51 @@
                         </button>
                     </div>
                 </div>
-                <div class="topbar-icon" title="系统状态">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <div class="pop-wrap" id="statusWrap">
+                    <div class="topbar-icon" id="statusBtn" title="系统状态" role="button" aria-haspopup="true" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                    </div>
+                    <div class="pop-menu status-menu" id="statusMenu" role="dialog" aria-label="系统状态">
+                        <div class="pop-head">
+                            <span class="pop-title">系统状态</span>
+                            <button class="pop-action" id="statusRefreshBtn" type="button">重新检测</button>
+                        </div>
+                        <div id="statusList"></div>
+                        <div class="pop-foot" id="statusFoot">状态检测中…</div>
+                    </div>
                 </div>
-                <div class="topbar-icon" title="模块更新动态">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                    <span class="badge"></span>
+                <div class="pop-wrap" id="updateWrap">
+                    <div class="topbar-icon" id="updateBtn" title="模块更新动态" role="button" aria-haspopup="true" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        <span class="badge" id="updateBadge"></span>
+                    </div>
+                    <div class="pop-menu update-menu" id="updateMenu" role="dialog" aria-label="模块更新动态">
+                        <div class="pop-head">
+                            <span class="pop-title">模块更新动态</span>
+                            <span class="pop-sub">近期上线与调整</span>
+                        </div>
+                        <div id="updateList"></div>
+                    </div>
                 </div>
-                <div class="topbar-user">
-                    <div class="avatar">SCM</div>
-                    <span>计划组</span>
+                <div class="pop-wrap" id="userWrap">
+                    <div class="topbar-user" id="userBtn" title="当前用户 · 点击查看" role="button" aria-haspopup="true" aria-expanded="false" tabindex="0">
+                        <div class="avatar">SCM</div>
+                        <span>计划组</span>
+                        <svg class="user-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="pop-menu user-menu" id="userMenu" role="dialog" aria-label="用户菜单">
+                        <div class="user-card">
+                            <div class="avatar avatar-lg">SCM</div>
+                            <div>
+                                <div class="user-name">计划组</div>
+                                <div class="user-role">供应链计划平台 · 计划组</div>
+                            </div>
+                        </div>
+                        <div class="user-divider"></div>
+                        <button class="user-item" id="userHomeBtn" type="button">回到工作台总览</button>
+                        <button class="user-item" id="userResetBtn" type="button">重置本机界面偏好（主题与已读标记）</button>
+                        <div class="pop-foot">计划需求管理系统 · v2026.12</div>
+                    </div>
                 </div>
             </div>
         </header>
@@ -2667,6 +2782,163 @@
             let saved = 'blue';
             try { saved = localStorage.getItem('portal_theme') || 'blue'; } catch (e) {}
             setTheme(saved, false);
+        })();
+
+        // ===== 顶栏浮层：系统状态 / 模块更新动态 / 用户菜单 =====
+        (function () {
+            const POP = {
+                status: { wrap: document.getElementById('statusWrap'), btn: document.getElementById('statusBtn'), menu: document.getElementById('statusMenu') },
+                update: { wrap: document.getElementById('updateWrap'), btn: document.getElementById('updateBtn'), menu: document.getElementById('updateMenu') },
+                user:   { wrap: document.getElementById('userWrap'),   btn: document.getElementById('userBtn'),   menu: document.getElementById('userMenu') }
+            };
+            const keys = Object.keys(POP);
+            if (!keys.every(k => POP[k].wrap && POP[k].btn && POP[k].menu)) return;
+            const escHtml = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const pad2 = n => String(n).padStart(2, '0');
+            function hhmmss() { const d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+            function textOf(id) { const el = document.getElementById(id); return el ? el.textContent.trim() : ''; }
+            function currentThemeName() {
+                const n = document.querySelector('#themeMenu .theme-item.active .theme-name');
+                return n ? n.textContent : '深空科技蓝';
+            }
+            function currentModelName() {
+                const nav = document.querySelector('.nav-item[data-domain-filter="模型管理"]');
+                const t = nav && nav.title ? nav.title.replace('当前生效模型：', '') : '';
+                return t || '平台默认（Auto）';
+            }
+
+            // ---- 更新动态数据（最新在最前，改了内容记得同步 LATEST_TAG）----
+            const UPDATES = [
+                { date: '2026-12-25', title: '顶栏按钮全部可用', desc: '新增系统状态面板、模块更新动态与「计划组」用户菜单，点击即可查看' },
+                { date: '2026-12-25', title: '知识库支持上传表格与 Word', desc: '文档管理可直接上传 .xlsx / .xls / .docx 并自动解析正文；旧版 .doc 与 PDF 请复制正文粘贴' },
+                { date: '2026-12-25', title: '页头瘦身 · 模型管理统一通栏', desc: '去掉页头与筛选条的数量后缀和重复说明；模型管理页与问答助手同款通栏样式' },
+                { date: '2026-12-25', title: '问答助手：先检索知识库，再调大模型', desc: '智能问答先展示知识库检索结果，紧接大模型回答；已移除「不使用知识库」选项' },
+                { date: '2026-12-25', title: '主题配色 7 套可选', desc: '新增浅色暖橙、浅色青绿、浅色紫韵三套浅色主题，顶栏调色盘一键切换并记住选择' },
+                { date: '2026-12-25', title: '知识库拆分为文档管理与问答助手', desc: '知识库、问答助手、模型管理移至「海外仓管理」下方，侧栏结构更顺手' }
+            ];
+            const SEEN_KEY = 'portal_updates_seen';
+            const LATEST_TAG = '2026-12-25-07';
+            const updateBadge = document.getElementById('updateBadge');
+            function updatesSeen() { try { return localStorage.getItem(SEEN_KEY) === LATEST_TAG; } catch (e) { return false; } }
+            function syncUpdateBadge() { if (updateBadge) updateBadge.style.display = updatesSeen() ? 'none' : ''; }
+            function markUpdatesSeen() {
+                try { localStorage.setItem(SEEN_KEY, LATEST_TAG); } catch (e) {}
+                syncUpdateBadge();
+            }
+            function renderUpdates() {
+                const list = document.getElementById('updateList');
+                if (!list) return;
+                list.innerHTML = UPDATES.map(u =>
+                    '<div class="update-item"><div class="update-date">' + escHtml(u.date) + '</div>'
+                    + '<div class="update-title">' + escHtml(u.title) + '</div>'
+                    + '<div class="update-desc">' + escHtml(u.desc) + '</div></div>'
+                ).join('');
+            }
+
+            // ---- 系统状态 ----
+            function renderStatus() {
+                const list = document.getElementById('statusList');
+                if (!list) return;
+                const online = navigator.onLine !== false;
+                const onlineCards = document.querySelectorAll('#online-section .module-card').length;
+                const devCards = document.querySelectorAll('#dev-section .module-card').length;
+                const rows = [
+                    { dot: online ? 'ok' : 'warn', label: '网络连接', value: online ? '已连接' : '已断开（在线资源可能无法加载）' },
+                    { dot: 'ok', label: '模块概览', value: onlineCards + ' 个已上线 · ' + devCards + ' 个开发中' },
+                    { dot: 'ok', label: '知识库文档', value: (textOf('navKbCount') || '0') + ' 篇' },
+                    { dot: 'ok', label: '问答助手生效模型', value: currentModelName() },
+                    { dot: 'ok', label: '当前主题', value: currentThemeName() }
+                ];
+                list.innerHTML = rows.map(r =>
+                    '<div class="status-row"><span class="status-dot ' + r.dot + '"></span><div class="status-body">'
+                    + '<div class="status-label">' + escHtml(r.label) + '</div>'
+                    + '<div class="status-value">' + escHtml(r.value) + '</div></div></div>'
+                ).join('');
+                const foot = document.getElementById('statusFoot');
+                if (foot) foot.textContent = '状态检测于 ' + hhmmss();
+            }
+            const statusRefresh = document.getElementById('statusRefreshBtn');
+            if (statusRefresh) statusRefresh.addEventListener('click', function (e) { e.stopPropagation(); renderStatus(); });
+            window.addEventListener('online', renderStatus);
+            window.addEventListener('offline', renderStatus);
+
+            // ---- 浮层开关 ----
+            function disarmReset() {
+                resetArmed = false;
+                clearTimeout(resetTimer);
+                if (userResetBtn) userResetBtn.textContent = RESET_LABEL;
+            }
+            function closePop(key) {
+                const p = POP[key];
+                p.menu.classList.remove('open');
+                p.btn.classList.remove('open');
+                p.btn.setAttribute('aria-expanded', 'false');
+                if (key === 'user') disarmReset();
+            }
+            function closeAllPops(except) {
+                keys.forEach(k => { if (k !== except) closePop(k); });
+            }
+            function togglePop(key) {
+                const p = POP[key];
+                const willOpen = !p.menu.classList.contains('open');
+                const themeMenu = document.getElementById('themeMenu');
+                if (willOpen && themeMenu && themeMenu.classList.contains('open')) document.body.click();
+                closeAllPops(key);
+                p.menu.classList.toggle('open', willOpen);
+                p.btn.classList.toggle('open', willOpen);
+                p.btn.setAttribute('aria-expanded', String(willOpen));
+                if (willOpen) {
+                    if (key === 'status') renderStatus();
+                    if (key === 'update') markUpdatesSeen();
+                }
+                return willOpen;
+            }
+            keys.forEach(key => {
+                const p = POP[key];
+                p.btn.addEventListener('click', function (e) { e.stopPropagation(); togglePop(key); });
+                p.btn.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePop(key); }
+                });
+            });
+            const themeBtnEl = document.getElementById('themeBtn');
+            if (themeBtnEl) themeBtnEl.addEventListener('click', () => closeAllPops());
+            document.addEventListener('click', function (e) {
+                keys.forEach(k => { if (!POP[k].wrap.contains(e.target)) closePop(k); });
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') keys.forEach(closePop);
+            });
+
+            // ---- 用户菜单操作 ----
+            const userHomeBtn = document.getElementById('userHomeBtn');
+            if (userHomeBtn) userHomeBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (typeof clearDomainFilter === 'function') clearDomainFilter();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                closeAllPops();
+            });
+            const userResetBtn = document.getElementById('userResetBtn');
+            const RESET_LABEL = '重置本机界面偏好（主题与已读标记）';
+            let resetArmed = false, resetTimer = null;
+            if (userResetBtn) userResetBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (!resetArmed) {
+                    resetArmed = true;
+                    userResetBtn.textContent = '再点一次确认重置';
+                    resetTimer = setTimeout(disarmReset, 3000);
+                    return;
+                }
+                clearTimeout(resetTimer);
+                try {
+                    localStorage.removeItem('portal_theme');
+                    localStorage.removeItem(SEEN_KEY);
+                } catch (err) {}
+                userResetBtn.textContent = '已重置，正在刷新…';
+                setTimeout(function () { location.reload(); }, 350);
+            });
+
+            renderUpdates();
+            syncUpdateBadge();
         })();
     </script>
 
