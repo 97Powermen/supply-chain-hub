@@ -1397,6 +1397,15 @@
         }
     </style>
     <script>
+        // 未登录先去登录页（纯前端门禁，登录状态存 localStorage.portal_user）
+        (function () {
+            try {
+                if (!localStorage.getItem('portal_user')) {
+                    document.documentElement.style.visibility = 'hidden';
+                    location.replace('login.html');
+                }
+            } catch (e) {}
+        })();
         // 首屏前先套用已保存的主题，避免闪烁
         (function () {
             try {
@@ -1627,12 +1636,13 @@
                             <div class="avatar avatar-lg">SCM</div>
                             <div>
                                 <div class="user-name">计划组</div>
-                                <div class="user-role">供应链计划平台 · 计划组</div>
+                                <div class="user-role" id="userRole">供应链计划平台 · 计划组</div>
                             </div>
                         </div>
                         <div class="user-divider"></div>
                         <button class="user-item" id="userHomeBtn" type="button">回到工作台总览</button>
                         <button class="user-item" id="userResetBtn" type="button">重置本机界面偏好（主题与已读标记）</button>
+                        <button class="user-item" id="userLogoutBtn" type="button">退出登录</button>
                         <div class="pop-foot">计划需求管理系统 · v2026.12</div>
                     </div>
                 </div>
@@ -2998,6 +3008,26 @@
                 } catch (err) {}
                 userResetBtn.textContent = '已重置，正在刷新…';
                 setTimeout(function () { location.reload(); }, 350);
+            });
+
+            // ---- 登录账号显示与退出登录 ----
+            (function () {
+                var raw = null;
+                try { raw = localStorage.getItem('portal_user'); } catch (e) {}
+                if (!raw) return;
+                var u = 'test';
+                try { u = (JSON.parse(raw) || {}).u || u; } catch (e) {}
+                var roleEl = document.getElementById('userRole');
+                if (roleEl) roleEl.textContent = '已登录账号 · ' + u;
+                var userBtnEl = document.getElementById('userBtn');
+                if (userBtnEl) userBtnEl.title = '当前用户 · ' + u + '（点击查看）';
+            })();
+            const userLogoutBtn = document.getElementById('userLogoutBtn');
+            if (userLogoutBtn) userLogoutBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                try { localStorage.removeItem('portal_user'); } catch (err) {}
+                userLogoutBtn.textContent = '已退出，正在返回登录页…';
+                setTimeout(function () { location.replace('login.html'); }, 220);
             });
 
             renderUpdates();
