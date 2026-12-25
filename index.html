@@ -726,7 +726,7 @@
         }
         /* 问答助手放大版 / 模型管理表格内容更高，单独加高内嵌高度 */
         .kb-frame#searchFrame { height: 1000px; }
-        .kb-frame#modelFrame { height: 1600px; }
+        .kb-frame#modelFrame { height: 1570px; }
         /* 模型管理：与问答助手/知识库一致，去掉外层面板标题与边框，内容通栏铺满 */
         #models-section { padding: 0; border: none; background: transparent; border-radius: 0; }
         #modelFrame { border: none; border-radius: 0; }
@@ -1656,7 +1656,7 @@
 
             <!-- Filter Status -->
             <div class="filter-bar" id="filterBar">
-                <span>当前业务域：<strong id="filterName"></strong> · 共 <span id="filterCount"></span></span>
+                <span>当前业务域：<strong id="filterName"></strong></span>
                 <button class="filter-clear" id="filterClear">显示全部模块</button>
             </div>
 
@@ -2256,7 +2256,6 @@
         // 业务域筛选
         const filterBar = document.getElementById('filterBar');
         const filterName = document.getElementById('filterName');
-        const filterCount = document.getElementById('filterCount');
         const allCards = Array.from(document.querySelectorAll('.module-card'));
         const allSections = Array.from(document.querySelectorAll('.module-section'));
         const knowledgeSection = document.getElementById('knowledge-section');
@@ -2368,12 +2367,7 @@
             modelsSection.classList.toggle('visible', domain === '模型管理');
             warehouseSection.classList.toggle('visible', isWarehouse);
             filterName.textContent = domain;
-            filterCount.textContent = isWarehouse ? '3 个子栏目'
-                : domain === '知识库' ? '文档管理入口'
-                : domain === '问答助手' ? '1 个问答助手'
-                : domain === '模型管理' ? '大模型列表'
-                : count + ' 个模块';
-            setPageHeading(domain, '计划需求管理系统 · ' + domain + ' · ' + filterCount.textContent, DOMAIN_ICONS[domain] || 'dashboard');
+            setPageHeading(domain, '计划需求管理系统 · ' + domain, DOMAIN_ICONS[domain] || 'dashboard');
             filterBar.classList.add('visible');
             document.querySelectorAll('[data-domain-filter]').forEach(el => {
                 el.classList.toggle('selected', el.dataset.domainFilter === domain);
@@ -2414,9 +2408,9 @@
         // ===== 海外仓管理 · 子栏目切换（左侧二级导航 + 窄屏顶部标签） =====
         const whPanes = Array.from(document.querySelectorAll('.wh-pane'));
         const WH_TAB_HEADINGS = {
-            portal: { title: '海外仓门户', sub: '计划需求管理系统 · 海外仓管理 · 海外仓门户', icon: 'globe', count: () => WAREHOUSES.length + ' 个登录入口' },
-            quotes: { title: '报价单管理', sub: '计划需求管理系统 · 海外仓管理 · 报价单管理', icon: 'quote', count: () => '建设中' },
-            info:   { title: '仓库信息管理', sub: '计划需求管理系统 · 海外仓管理 · 仓库信息管理', icon: 'info', count: () => WAREHOUSE_INFO.length + ' 条在合作仓库' }
+            portal: { title: '海外仓门户', sub: '计划需求管理系统 · 海外仓管理 · 海外仓门户', icon: 'globe' },
+            quotes: { title: '报价单管理', sub: '计划需求管理系统 · 海外仓管理 · 报价单管理', icon: 'quote' },
+            info:   { title: '仓库信息管理', sub: '计划需求管理系统 · 海外仓管理 · 仓库信息管理', icon: 'info' }
         };
         function switchWhTab(name) {
             document.querySelectorAll('[data-whtab]').forEach(t => t.classList.toggle('active', t.dataset.whtab === name));
@@ -2425,7 +2419,7 @@
             if (name === 'info') renderWarehouseInfo();
             const h = WH_TAB_HEADINGS[name];
             if (h && warehouseSection.classList.contains('visible')) {
-                setPageHeading(h.title, h.sub + ' · ' + h.count(), h.icon);
+                setPageHeading(h.title, h.sub, h.icon);
             }
         }
         document.querySelectorAll('[data-whtab]').forEach(tab => {
