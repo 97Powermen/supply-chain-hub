@@ -430,6 +430,10 @@
         #search-section .kb-head { padding: 18px 30px 14px; margin-bottom: 0; }
         #searchFrame { border: none; border-radius: 0; }
 
+        /* 知识库：与搜一搜一致，去掉外层面板标题与边框，内容通栏铺满 */
+        #knowledge-section { padding: 0; border: none; background: transparent; border-radius: 0; }
+        #kbFrame { border: none; border-radius: 0; background: #0f172a; }
+
         /* Warehouse Login Panel */
         .warehouse-panel {
             display: none;
@@ -1508,15 +1512,8 @@
                 </div>
             </section>
 
-            <!-- 知识库：文档上传与管理 -->
+            <!-- 知识库：文档上传与管理（标题由内嵌页面自带，避免重复） -->
             <div class="kb-panel" id="knowledge-section">
-                <div class="kb-head">
-                    <div>
-                        <div class="kb-title">计划知识库 · 文档管理</div>
-                        <div class="kb-sub">上传或粘贴产品备货方案、海外仓补货方案、公司产品分类、尾程费用等文档，保存后可在「搜一搜」中检索与问答</div>
-                    </div>
-                    <a class="kb-open" href="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH&view=docs" target="_blank" rel="noopener">新窗口打开 ↗</a>
-                </div>
                 <iframe class="kb-frame" id="kbFrame" src="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH&view=docs" title="计划知识库文档管理" loading="lazy"></iframe>
             </div>
 
