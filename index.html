@@ -209,8 +209,8 @@
 
         /* ===== Topbar ===== */
         .topbar {
-            height: 52px;
-            background: var(--topbar-bg);
+            height: 64px;
+            background: linear-gradient(90deg, #0e1930 0%, var(--topbar-bg) 62%);
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -221,12 +221,31 @@
             z-index: 90;
         }
 
-        .breadcrumb {
-            display: flex; align-items: center; gap: 8px;
-            font-size: 12px; color: var(--text-muted);
+        .topbar-heading {
+            display: flex; align-items: center; gap: 11px;
+            min-width: 0;
         }
-        .breadcrumb .current { color: var(--text); font-weight: 500; }
-        .breadcrumb svg { width: 13px; height: 13px; opacity: 0.6; }
+        .topbar-heading-icon {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.24), rgba(59, 130, 246, 0.10));
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            color: var(--accent);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .topbar-heading-icon svg { width: 16px; height: 16px; }
+        .topbar-heading-text { min-width: 0; }
+        .topbar-heading-title {
+            font-size: 14px; font-weight: 700; color: #f1f6ff;
+            letter-spacing: 0.2px; line-height: 1.25;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .topbar-heading-sub {
+            font-size: 10.5px; color: var(--text-muted);
+            letter-spacing: 0.2px; line-height: 1.35; margin-top: 1px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
 
         .topbar-right { display: flex; align-items: center; gap: 18px; }
 
@@ -327,13 +346,13 @@
             gap: 12px;
             padding: 9px 14px;
             margin-bottom: 14px;
-            scroll-margin-top: 68px;
+            scroll-margin-top: 76px;
             background: rgba(14, 165, 233, 0.09);
             border: 1px solid rgba(56, 189, 248, 0.28);
             border-radius: 6px;
             font-size: 12px;
             color: #bae6fd;
-            scroll-margin-top: 68px;
+            scroll-margin-top: 76px;
         }
         .filter-bar.visible { display: flex; }
         .filter-bar strong { color: #7dd3fc; font-weight: 600; }
@@ -360,7 +379,7 @@
             background: var(--panel-bg);
             border: 1px dashed var(--border-light);
             border-radius: 8px;
-            scroll-margin-top: 68px;
+            scroll-margin-top: 76px;
         }
         .empty-state.visible { display: flex; }
         .empty-icon {
@@ -383,7 +402,7 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 18px 20px 20px;
-            scroll-margin-top: 68px;
+            scroll-margin-top: 76px;
         }
         .kb-panel.visible { display: block; }
         .kb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
@@ -407,7 +426,7 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 18px 20px 20px;
-            scroll-margin-top: 68px;
+            scroll-margin-top: 76px;
         }
         .warehouse-panel.visible { display: block; }
         .wh-head {
@@ -1036,10 +1055,14 @@
 
         <!-- Topbar -->
         <header class="topbar">
-            <div class="breadcrumb">
-                <span>工作台</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-                <span class="current">工作台</span>
+            <div class="topbar-heading">
+                <div class="topbar-heading-icon" id="headingIcon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                </div>
+                <div class="topbar-heading-text">
+                    <div class="topbar-heading-title" id="headingTitle">工作台</div>
+                    <div class="topbar-heading-sub" id="headingSub">计划需求管理系统 · 供应链计划平台总览</div>
+                </div>
             </div>
             <div class="topbar-right">
                 <div class="topbar-icon" title="系统状态">
@@ -1857,11 +1880,43 @@
         whSearch.addEventListener('input', applyWhFilter);
 
         const dashboardSection = document.getElementById('dashboardSection');
-        const breadcrumbCurrent = document.querySelector('.breadcrumb .current');
+        const headingIcon = document.getElementById('headingIcon');
+        const headingTitle = document.getElementById('headingTitle');
+        const headingSub = document.getElementById('headingSub');
+
+        // ===== 顶部模块标题栏（参考工作台两行式页头） =====
+        const HEADING_ICONS = {
+            dashboard: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+            replenish: '<path d="M16 16v-2a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2"/><rect x="2" y="16" width="20" height="5" rx="1"/><path d="M12 7h6l2 3v6"/>',
+            forecast: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+            warehouse: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>',
+            cost: '<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+            book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+            overseas: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+            globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+            quote: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>',
+            info: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'
+        };
+        const DOMAIN_ICONS = {
+            '备货与补货': 'replenish',
+            '预测与达成': 'forecast',
+            '仓储与监控': 'warehouse',
+            '成本与测算': 'cost',
+            '知识库': 'book',
+            '海外仓管理': 'overseas'
+        };
+        function setPageHeading(title, sub, iconKey) {
+            if (headingTitle) headingTitle.textContent = title;
+            if (headingSub) headingSub.textContent = sub;
+            document.title = '计划需求管理系统 · ' + title;
+            if (headingIcon && HEADING_ICONS[iconKey]) {
+                headingIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + HEADING_ICONS[iconKey] + '</svg>';
+            }
+        }
 
         function clearDomainFilter() {
             dashboardSection.style.display = '';
-            if (breadcrumbCurrent) breadcrumbCurrent.textContent = '工作台';
+            setPageHeading('工作台', '计划需求管理系统 · 供应链计划平台总览', 'dashboard');
             allCards.forEach(c => c.style.display = '');
             allSections.forEach(s => s.style.display = '');
             knowledgeSection.classList.remove('visible');
@@ -1880,7 +1935,6 @@
         function applyDomainFilter(domain) {
             clearDomainFilter();
             dashboardSection.style.display = 'none';
-            if (breadcrumbCurrent) breadcrumbCurrent.textContent = domain;
             const isWarehouse = domain === '海外仓管理';
             let count = 0;
             allCards.forEach(c => {
@@ -1898,6 +1952,7 @@
             filterCount.textContent = isWarehouse ? '3 个子栏目'
                 : domain === '知识库' ? '1 个问答助手'
                 : count + ' 个模块';
+            setPageHeading(domain, '计划需求管理系统 · ' + domain + ' · ' + filterCount.textContent, DOMAIN_ICONS[domain] || 'dashboard');
             filterBar.classList.add('visible');
             document.querySelectorAll('[data-domain-filter]').forEach(el => {
                 el.classList.toggle('selected', el.dataset.domainFilter === domain);
@@ -1910,11 +1965,20 @@
         });
         // ===== 海外仓管理 · 子栏目切换（左侧二级导航 + 窄屏顶部标签） =====
         const whPanes = Array.from(document.querySelectorAll('.wh-pane'));
+        const WH_TAB_HEADINGS = {
+            portal: { title: '海外仓门户', sub: '计划需求管理系统 · 海外仓管理 · 海外仓门户', icon: 'globe', count: () => WAREHOUSES.length + ' 个登录入口' },
+            quotes: { title: '报价单管理', sub: '计划需求管理系统 · 海外仓管理 · 报价单管理', icon: 'quote', count: () => '建设中' },
+            info:   { title: '仓库信息管理', sub: '计划需求管理系统 · 海外仓管理 · 仓库信息管理', icon: 'info', count: () => WAREHOUSE_INFO.length + ' 条在合作仓库' }
+        };
         function switchWhTab(name) {
             document.querySelectorAll('[data-whtab]').forEach(t => t.classList.toggle('active', t.dataset.whtab === name));
             whPanes.forEach(pn => pn.classList.toggle('active', pn.id === 'whtab-' + name));
             if (name === 'portal') applyWhFilter();
             if (name === 'info') renderWarehouseInfo();
+            const h = WH_TAB_HEADINGS[name];
+            if (h && warehouseSection.classList.contains('visible')) {
+                setPageHeading(h.title, h.sub + ' · ' + h.count(), h.icon);
+            }
         }
         document.querySelectorAll('[data-whtab]').forEach(tab => {
             tab.addEventListener('click', () => {
