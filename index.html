@@ -3,816 +3,1692 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>计划需求管理系统</title>
+    <title>计划需求管理系统 · 工作台</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg: #0a1020;
+            --sidebar-bg: #0c1426;
+            --topbar-bg: #0d1629;
+            --card-bg: #111b30;
+            --card-bg-hover: #15213a;
+            --panel-bg: #101a2e;
+            --border: #1d2a44;
+            --border-light: #263554;
+            --text: #e6edf8;
+            --text-secondary: #9aaac6;
+            --text-muted: #637596;
+            --accent: #38bdf8;
+            --accent-strong: #0ea5e9;
+            --blue: #3b82f6;
+            --green: #34d399;
+            --amber: #fbbf24;
+            --rose: #fb7185;
+            --purple: #a78bfa;
+            --cyan: #22d3ee;
+            --indigo: #818cf8;
+            --orange: #fb923c;
         }
 
-        :root {
-            --primary: #2563eb;
-            --primary-light: #dbeafe;
-            --primary-dark: #1d4ed8;
-            --bg: #f0f4f8;
-            --card-bg: #ffffff;
-            --text: #1e293b;
-            --text-secondary: #64748b;
-            --text-muted: #94a3b8;
-            --border: #e2e8f0;
-            --success: #10b981;
-            --success-light: #d1fae5;
-            --warning: #f59e0b;
-            --warning-light: #fef3c7;
-            --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-            --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.04);
-            --radius: 14px;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
-            line-height: 1.6;
+            line-height: 1.5;
+            font-size: 13px;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* ===== Header ===== */
-        .header {
-            background: linear-gradient(135deg, #0c1e3a 0%, #16325c 35%, #2563eb 100%);
-            color: white;
-            padding: 52px 40px 44px;
+        a { color: inherit; text-decoration: none; }
+
+        /* ===== Sidebar ===== */
+        .sidebar {
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            width: 208px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .brand {
+            height: 52px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 0 16px;
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .brand-logo {
+            width: 26px; height: 26px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 14px rgba(14, 165, 233, 0.3);
+            flex-shrink: 0;
+        }
+
+        .brand-logo svg { width: 15px; height: 15px; color: #fff; }
+
+        .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+        .brand-name { font-size: 13px; font-weight: 700; color: #f1f6ff; white-space: nowrap; }
+        .brand-sub { font-size: 8px; letter-spacing: 0.8px; color: var(--text-muted); text-transform: uppercase; white-space: nowrap; margin-top: 2px; }
+
+        .nav-group { padding: 12px 0 4px; }
+        .nav-group + .nav-group { border-top: 1px solid rgba(255,255,255,0.04); }
+
+        .nav-group-title {
+            font-size: 10px;
+            color: var(--text-muted);
+            padding: 0 18px 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            height: 34px;
+            padding: 0 18px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.18s, color 0.18s;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-item svg { width: 15px; height: 15px; opacity: 0.75; flex-shrink: 0; }
+        .nav-item:hover { background: rgba(56, 189, 248, 0.06); color: var(--text); }
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(14, 165, 233, 0.22), rgba(14, 165, 233, 0.03));
+            color: #7dd3fc;
+            font-weight: 600;
+        }
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 5px; bottom: 5px;
+            width: 3px;
+            background: var(--accent);
+            border-radius: 0 3px 3px 0;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+        }
+        .nav-item.active svg { opacity: 1; color: #7dd3fc; }
+
+        .nav-count {
+            margin-left: auto;
+            font-size: 10px;
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 1px 6px;
+        }
+
+        .nav-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            margin-left: auto; flex-shrink: 0;
+        }
+        .nav-dot.online { background: var(--green); box-shadow: 0 0 6px rgba(52, 211, 153, 0.5); }
+        .nav-dot.dev { background: var(--amber); box-shadow: 0 0 6px rgba(251, 191, 36, 0.4); }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 12px 18px 14px;
+            border-top: 1px solid var(--border);
+            font-size: 10px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .sidebar-bottom .live-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--green); box-shadow: 0 0 8px var(--green);
+        }
+
+        /* ===== Main Wrapper ===== */
+        .main-wrap { margin-left: 208px; min-height: 100vh; }
+
+        /* ===== Topbar ===== */
+        .topbar {
+            height: 52px;
+            background: var(--topbar-bg);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .breadcrumb {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 12px; color: var(--text-muted);
+        }
+        .breadcrumb .current { color: var(--text); font-weight: 500; }
+        .breadcrumb svg { width: 13px; height: 13px; opacity: 0.6; }
+
+        .topbar-right { display: flex; align-items: center; gap: 18px; }
+
+        .topbar-icon {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--border-light);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+        }
+        .topbar-icon:hover { border-color: var(--accent); color: var(--accent); }
+        .topbar-icon svg { width: 14px; height: 14px; }
+        .topbar-icon .badge {
+            position: absolute; top: -3px; right: -3px;
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--rose); border: 1.5px solid var(--topbar-bg);
+        }
+
+        .topbar-user {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 12px; color: var(--text-secondary);
+        }
+        .avatar {
+            width: 26px; height: 26px; border-radius: 50%;
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 11px; font-weight: 700;
+        }
+
+        /* ===== Content ===== */
+        .content { padding: 20px 24px 48px; }
+
+        .page-head {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 18px; gap: 16px; flex-wrap: wrap;
+        }
+        .page-title { font-size: 20px; font-weight: 700; color: #f1f6ff; letter-spacing: 0.3px; }
+
+        .quick-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .quick-btn {
+            display: inline-flex; align-items: center; gap: 5px;
+            height: 28px; padding: 0 11px;
+            font-size: 11px; color: var(--text-secondary);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .quick-btn svg { width: 12px; height: 12px; }
+        .quick-btn:hover { border-color: var(--border-light); color: var(--text); background: var(--card-bg-hover); }
+        .quick-btn.primary {
+            background: rgba(14, 165, 233, 0.18);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #7dd3fc;
+            font-weight: 600;
+        }
+
+        /* ===== Metric Cards ===== */
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .metric-grid.domains { margin-bottom: 18px; }
+
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px 12px;
             position: relative;
             overflow: hidden;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            min-height: 92px;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
         }
-
-        /* Animated mesh gradient */
-        .header::before {
-            content: '';
-            position: absolute;
-            top: -60%;
-            left: -30%;
-            width: 160%;
-            height: 200%;
-            background:
-                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.45) 0%, transparent 45%),
-                radial-gradient(circle at 85% 25%, rgba(37, 99, 235, 0.35) 0%, transparent 40%),
-                radial-gradient(circle at 55% 50%, rgba(147, 197, 253, 0.12) 0%, transparent 55%);
-            animation: meshMove 22s ease-in-out infinite;
-            z-index: 0;
+        .metric-card:hover { border-color: var(--border-light); transform: translateY(-1px); }
+        .metric-card.selected {
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.18), 0 0 18px rgba(14, 165, 233, 0.12);
         }
+        .metric-card.clickable { cursor: pointer; }
 
-        /* Subtle grid pattern */
-        .header::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-            background-size: 56px 56px;
-            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 100%);
-            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 100%);
-            z-index: 0;
-        }
-
-        @keyframes meshMove {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(3%, -3%) scale(1.05); }
-            66% { transform: translate(-2%, 2%) scale(0.98); }
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        .header-brand {
-            display: inline-flex;
+        /* Filter status bar */
+        .filter-bar {
+            display: none;
             align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 14px;
+            margin-bottom: 14px;
+            background: rgba(14, 165, 233, 0.09);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 6px;
+            font-size: 12px;
+            color: #bae6fd;
+            scroll-margin-top: 68px;
+        }
+        .filter-bar.visible { display: flex; }
+        .filter-bar strong { color: #7dd3fc; font-weight: 600; }
+        .filter-clear {
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .filter-clear:hover { background: rgba(56, 189, 248, 0.24); }
+
+        /* Empty domain state */
+        .empty-state {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 52px 24px;
+            background: var(--panel-bg);
+            border: 1px dashed var(--border-light);
+            border-radius: 8px;
+            scroll-margin-top: 68px;
+        }
+        .empty-state.visible { display: flex; }
+        .empty-icon {
+            width: 44px; height: 44px;
+            border-radius: 10px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            color: #7dd3fc;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 14px;
+        }
+        .empty-icon svg { width: 22px; height: 22px; }
+        .empty-title { font-size: 14px; font-weight: 600; color: #eaf1ff; margin-bottom: 6px; }
+        .empty-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+
+        /* Knowledge Base QA Panel */
+        .kb-panel {
+            display: none;
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px 20px 20px;
+            scroll-margin-top: 68px;
+        }
+        .kb-panel.visible { display: block; }
+        .kb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+        .kb-title { font-size: 15px; font-weight: 600; color: #eaf1ff; }
+        .kb-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+        .kb-open {
+            font-size: 12px; color: var(--blue-light); text-decoration: none;
+            border: 1px solid var(--border-light); padding: 6px 12px; border-radius: 6px;
+            white-space: nowrap; transition: border-color 0.2s, background 0.2s;
+        }
+        .kb-open:hover { border-color: var(--blue); background: rgba(59, 130, 246, 0.12); }
+        .kb-frame {
+            width: 100%; height: 860px; display: block;
+            border: 1px solid var(--border); border-radius: 8px; background: #0a1020;
+        }
+
+        /* Warehouse Login Panel */
+        .warehouse-panel {
+            display: none;
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px 20px 20px;
+            scroll-margin-top: 68px;
+        }
+        .warehouse-panel.visible { display: block; }
+        .wh-head {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-bottom: 12px; margin-bottom: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            gap: 12px; flex-wrap: wrap;
+        }
+        .wh-title { font-size: 14px; font-weight: 600; color: #eaf1ff; }
+        .wh-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .wh-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+        .wh-search {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            color: var(--text);
+            padding: 6px 11px;
+            font-size: 12px;
+            width: 220px;
+            outline: none;
+        }
+        .wh-search:focus { border-color: var(--accent); }
+        .wh-search::placeholder { color: var(--text-muted); }
+        .wh-regions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .wh-chip {
+            padding: 4px 10px; font-size: 11px;
+            color: var(--text-secondary);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .wh-chip:hover { color: var(--text); border-color: var(--border-light); }
+        .wh-chip.active {
+            background: rgba(14, 165, 233, 0.18);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #7dd3fc; font-weight: 600;
+        }
+        .wh-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+        .wh-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 12px 13px;
+            display: flex; flex-direction: column; gap: 6px;
+            transition: border-color 0.2s, background 0.2s, transform 0.2s;
+        }
+        .wh-card:hover {
+            background: var(--card-bg-hover);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+        .wh-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+        .wh-name { font-size: 12.5px; font-weight: 600; color: #f1f6ff; line-height: 1.35; }
+        .wh-arrow { color: var(--accent); font-size: 11px; flex-shrink: 0; }
+        .wh-meta { display: flex; gap: 5px; flex-wrap: wrap; }
+        .wh-tag {
+            font-size: 10px; color: var(--text-muted);
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 1px 6px; border-radius: 3px;
+        }
+        .wh-tag.region { color: #7dd3fc; background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.2); }
+        .wh-url {
+            font-size: 10px; color: var(--text-muted);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            direction: ltr; text-align: left;
+        }
+        .wh-empty { display: none; text-align: center; padding: 32px; color: var(--text-muted); font-size: 12px; }
+        .wh-empty.visible { display: block; }
+        .metric-card::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: 0;
+            height: 2px;
+            width: var(--bar, 40%);
+            background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+            border-radius: 0 2px 2px 0;
+            opacity: 0.9;
+        }
+        .metric-card.tone-green::after { background: linear-gradient(90deg, #059669, var(--green)); }
+        .metric-card.tone-amber::after { background: linear-gradient(90deg, #d97706, var(--amber)); }
+        .metric-card.tone-purple::after { background: linear-gradient(90deg, #7c3aed, var(--purple)); }
+        .metric-card.tone-rose::after { background: linear-gradient(90deg, #e11d48, var(--rose)); }
+        .metric-card.tone-cyan::after { background: linear-gradient(90deg, #0891b2, var(--cyan)); }
+        .metric-card.tone-indigo::after { background: linear-gradient(90deg, #4f46e5, var(--indigo)); }
+        .metric-card.tone-orange::after { background: linear-gradient(90deg, #ea580c, var(--orange)); }
+
+        .metric-top {
+            display: flex; align-items: flex-start; justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .metric-label { font-size: 12px; color: var(--text-secondary); }
+        .metric-icon {
+            width: 18px; height: 18px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+        .metric-icon svg { width: 100%; height: 100%; }
+
+        .metric-value {
+            font-size: 24px; font-weight: 700;
+            color: #f4f8ff;
+            line-height: 1.1;
+            letter-spacing: -0.3px;
+        }
+        .metric-value small { font-size: 12px; font-weight: 400; color: var(--text-muted); margin-left: 4px; }
+
+        /* ===== Chart Panels ===== */
+        .chart-row {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
             gap: 12px;
             margin-bottom: 18px;
         }
 
-        .header-logo {
-            width: 42px;
-            height: 42px;
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 20px 18px;
         }
-
-        .header-logo svg {
-            width: 24px;
-            height: 24px;
-            color: white;
+        .panel-head {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 16px;
         }
+        .panel-title { font-size: 13px; font-weight: 600; color: #eaf1ff; }
+        .panel-sub { font-size: 11px; color: var(--text-muted); }
 
-        .header-label {
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            opacity: 0.75;
-            padding: 4px 10px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 20px;
-            backdrop-filter: blur(8px);
+        /* Horizontal bars */
+        .hbar-list { display: flex; flex-direction: column; gap: 15px; }
+        .hbar-row { display: flex; align-items: center; gap: 12px; }
+        .hbar-label { width: 62px; font-size: 12px; color: var(--text-secondary); flex-shrink: 0; }
+        .hbar-track {
+            flex: 1; height: 9px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 5px;
+            overflow: hidden;
         }
-
-        .header h1 {
-            font-size: 38px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            margin-bottom: 10px;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
-            line-height: 1.2;
+        .hbar-fill {
+            height: 100%;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--from), var(--to));
+            box-shadow: 0 0 10px rgba(56,189,248,0.15);
         }
-
-        .header p {
-            font-size: 16px;
-            opacity: 0.88;
-            font-weight: 400;
-            max-width: 520px;
-            line-height: 1.6;
-        }
-
-        .header-stats {
-            display: flex;
-            gap: 16px;
-            margin-top: 32px;
-            flex-wrap: wrap;
-        }
-
-        .stat-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 18px;
-            background: rgba(255, 255, 255, 0.09);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 30px;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-            transition: all 0.25s ease;
-        }
-
-        .stat-item:hover {
-            background: rgba(255, 255, 255, 0.14);
-            transform: translateY(-2px);
-        }
-
-        .stat-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
+        .hbar-num {
+            width: 36px; text-align: right;
+            font-size: 12px; color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
             flex-shrink: 0;
         }
 
-        .stat-dot.online { background: #4ade80; box-shadow: 0 0 10px rgba(74, 222, 128, 0.7); }
-        .stat-dot.dev { background: #fbbf24; box-shadow: 0 0 10px rgba(251, 191, 36, 0.5); }
-
-        .stat-text {
-            font-size: 13px;
-            font-weight: 500;
-            opacity: 0.95;
-        }
-
-        /* ===== Main Content ===== */
-        .main {
-            max-width: 1200px;
-            margin: -20px auto 0;
-            padding: 0 40px 48px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .section-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--text);
-            margin: 32px 0 20px;
+        /* Vertical bars */
+        .vchart {
             display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 168px;
+            padding: 10px 6px 0;
+            gap: 8px;
+        }
+        .vcol {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 10px;
+            justify-content: flex-end;
+            height: 100%;
+            gap: 6px;
+        }
+        .vnum { font-size: 11px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+        .vbar {
+            width: 100%;
+            max-width: 44px;
+            min-height: 3px;
+            border-radius: 4px 4px 0 0;
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+            transition: filter 0.2s;
+        }
+        .vcol:hover .vbar { filter: brightness(1.2); }
+        .vcol[data-domain-filter] { cursor: pointer; }
+        .vlabel {
+            font-size: 11px; color: var(--text-muted);
+            text-align: center;
+            white-space: nowrap;
+            margin-top: 2px;
         }
 
-        .section-title::before {
-            content: '';
-            width: 4px;
-            height: 20px;
-            background: var(--primary);
-            border-radius: 2px;
+        /* ===== Module Section ===== */
+        .module-section { margin-bottom: 18px; scroll-margin-top: 68px; }
+        .module-section-head {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 12px;
         }
+        .module-section-title {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 14px; font-weight: 600; color: #eaf1ff;
+        }
+        .module-section-title .dot {
+            width: 7px; height: 7px; border-radius: 50%;
+        }
+        .module-section-title .dot.online { background: var(--green); box-shadow: 0 0 8px rgba(52,211,153,0.6); }
+        .module-section-title .dot.dev { background: var(--amber); box-shadow: 0 0 8px rgba(251,191,36,0.5); }
+        .module-section-meta { font-size: 11px; color: var(--text-muted); }
 
-        /* ===== Module Grid ===== */
         .module-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
         }
 
         .module-card {
             background: var(--card-bg);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            transition: all 0.3s ease;
             border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 18px 14px;
             position: relative;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
+            transition: border-color 0.22s, background 0.22s, transform 0.22s;
         }
-
-        .module-card.active {
-            cursor: pointer;
-        }
-
+        .module-card.active { cursor: pointer; }
         .module-card.active:hover {
-            box-shadow: var(--shadow-hover);
-            transform: translateY(-3px);
-            border-color: var(--primary);
+            background: var(--card-bg-hover);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
         }
-
-        .module-card.dev {
-            opacity: 0.75;
+        .module-card.active::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent-strong), transparent);
+            opacity: 0;
+            transition: opacity 0.22s;
         }
+        .module-card.active:hover::before { opacity: 1; }
 
-        .module-card.dev:hover {
-            opacity: 0.9;
+        .module-card.dev { opacity: 0.82; }
+        .module-card.dev:hover { opacity: 1; border-color: var(--border-light); }
+
+        .card-top {
+            display: flex; align-items: flex-start; justify-content: space-between;
+            gap: 10px; margin-bottom: 12px;
         }
-
-        .module-header {
-            padding: 28px 28px 20px;
-            position: relative;
-        }
-
         .module-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 18px;
+            width: 34px; height: 34px;
+            border-radius: 7px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
         }
+        .module-icon svg { width: 17px; height: 17px; }
+        .icon-blue   { background: rgba(59,130,246,0.16); color: #60a5fa; }
+        .icon-green  { background: rgba(52,211,153,0.14); color: #34d399; }
+        .icon-orange { background: rgba(251,146,60,0.15); color: #fb923c; }
+        .icon-purple { background: rgba(167,139,250,0.15); color: #a78bfa; }
+        .icon-teal   { background: rgba(45,212,191,0.14); color: #2dd4bf; }
+        .icon-rose   { background: rgba(251,113,133,0.15); color: #fb7185; }
+        .icon-amber  { background: rgba(251,191,36,0.14); color: #fbbf24; }
+        .icon-indigo { background: rgba(129,140,248,0.16); color: #818cf8; }
+        .icon-cyan   { background: rgba(34,211,238,0.14); color: #22d3ee; }
 
-        .module-icon svg {
-            width: 28px;
-            height: 28px;
+        .status-pill {
+            font-size: 10px; font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-flex; align-items: center; gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
-
-        /* Icon color themes */
-        .icon-blue { background: var(--primary-light); color: var(--primary); }
-        .icon-green { background: #d1fae5; color: #059669; }
-        .icon-orange { background: #ffedd5; color: #ea580c; }
-        .icon-purple { background: #ede9fe; color: #7c3aed; }
-        .icon-teal { background: #ccfbf1; color: #0d9488; }
-        .icon-rose { background: #ffe4e6; color: #e11d48; }
-        .icon-amber { background: #fef3c7; color: #b45309; }
-        .icon-indigo { background: #e0e7ff; color: #4f46e5; }
-        .icon-cyan { background: #cffafe; color: #0891b2; }
+        .status-pill::before {
+            content: ''; width: 5px; height: 5px; border-radius: 50%;
+        }
+        .status-pill.online { background: rgba(52,211,153,0.12); color: #34d399; }
+        .status-pill.online::before { background: #34d399; }
+        .status-pill.dev { background: rgba(251,191,36,0.12); color: #fbbf24; }
+        .status-pill.dev::before { background: #fbbf24; }
 
         .module-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--text);
+            font-size: 14px; font-weight: 600;
+            color: #f1f6ff;
             margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
-
         .module-desc {
-            font-size: 14px;
+            font-size: 11.5px;
             color: var(--text-secondary);
-            line-height: 1.7;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            flex: 1;
         }
 
-        .module-footer {
-            padding: 16px 28px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: auto;
-            background: #fafbfc;
+        .feature-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+        .feature-tag {
+            font-size: 10px;
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 2px 7px;
+            border-radius: 4px;
         }
 
-        .status-badge {
-            font-size: 12px;
-            font-weight: 600;
-            padding: 4px 12px;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+        .card-foot {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 11px;
         }
-
-        .status-online {
-            background: var(--success-light);
-            color: var(--success);
-        }
-
-        .status-dev {
-            background: var(--warning-light);
-            color: var(--warning);
-        }
-
-        .status-dot-small {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-        }
-
-        .status-online .status-dot-small { background: var(--success); }
-        .status-dev .status-dot-small { background: var(--warning); }
-
-        .module-action {
-            font-size: 13px;
-            color: var(--primary);
+        .card-domain { color: var(--text-muted); }
+        .card-enter {
+            color: var(--accent);
             font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 4px;
+            display: inline-flex; align-items: center; gap: 3px;
             transition: gap 0.2s;
         }
-
-        .module-card.active:hover .module-action {
-            gap: 8px;
-        }
-
-        .module-action.dev-text {
-            color: var(--text-muted);
-        }
-
-        /* Dev overlay */
-        .dev-overlay {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            background: var(--warning-light);
-            color: var(--warning);
-            font-size: 11px;
-            font-weight: 600;
-            padding: 3px 10px;
-            border-radius: 20px;
-            letter-spacing: 0.5px;
-        }
-
-        /* ===== Feature Tags ===== */
-        .feature-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 12px;
-        }
-
-        .feature-tag {
-            font-size: 12px;
-            color: var(--text-secondary);
-            background: #f1f5f9;
-            padding: 3px 10px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-        }
+        .module-card.active:hover .card-enter { gap: 7px; }
+        .card-enter.dev-text { color: var(--text-muted); font-weight: 400; }
 
         /* ===== Footer ===== */
         .footer {
             text-align: center;
-            padding: 24px;
-            font-size: 13px;
+            padding: 20px 0 8px;
+            font-size: 11px;
             color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.04);
         }
 
-        .footer a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        /* ===== Back to Home Floating Button ===== */
+        /* ===== Back to Home ===== */
         .back-home {
             position: fixed;
-            bottom: 32px;
-            right: 32px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 22px;
-            background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
-            color: white;
-            font-size: 14px;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 40px;
-            box-shadow: 0 6px 24px rgba(37, 99, 235, 0.35), 0 2px 8px rgba(0, 0, 0, 0.1);
-            z-index: 999;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(20px);
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            bottom: 24px; right: 24px;
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 9px 15px;
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            color: #fff;
+            font-size: 12px; font-weight: 600;
+            border-radius: 6px;
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.3);
+            border: 1px solid rgba(255,255,255,0.14);
+            z-index: 200;
+            opacity: 0; visibility: hidden;
+            transform: translateY(12px);
+            transition: all 0.3s ease;
         }
+        .back-home.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-home:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(14,165,233,0.42); }
+        .back-home svg { width: 14px; height: 14px; }
 
-        .back-home.visible {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .back-home:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 32px rgba(37, 99, 235, 0.45), 0 4px 12px rgba(0, 0, 0, 0.12);
-            background: linear-gradient(135deg, #16325c 0%, #1d4ed8 100%);
-        }
-
-        .back-home:active {
-            transform: translateY(-1px);
-        }
-
-        .back-home svg {
-            width: 18px;
-            height: 18px;
-            flex-shrink: 0;
-        }
-
-        @media (max-width: 768px) {
-            .back-home {
-                bottom: 20px;
-                right: 20px;
-                padding: 10px 18px;
-                font-size: 13px;
-            }
+        @keyframes ripple {
+            to { transform: scale(2); opacity: 0; }
         }
 
         /* ===== Responsive ===== */
-        @media (max-width: 768px) {
-            .header { padding: 32px 24px; }
-            .header h1 { font-size: 24px; }
-            .main { padding: 0 24px 32px; }
+        @media (max-width: 1400px) {
+            .metric-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        }
+        @media (max-width: 1180px) {
+            .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .chart-row { grid-template-columns: 1fr; }
+            .wh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 860px) {
+            .sidebar { display: none; }
+            .main-wrap { margin-left: 0; }
+            .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .module-grid { grid-template-columns: 1fr; }
+            .wh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .content { padding: 16px 14px 40px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ===== Header ===== -->
-    <div class="header">
-        <div class="header-content">
-            <div class="header-brand">
-                <div class="header-logo">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 3v18h18"/>
-                        <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/>
-                    </svg>
-                </div>
-                <span class="header-label">Supply Chain Portal</span>
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"/>
+                    <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/>
+                </svg>
             </div>
-            <h1>计划需求管理系统</h1>
-            <p>供应链计划与需求管理一体化平台 · 统一入口</p>
-            <div class="header-stats">
-                <div class="stat-item">
-                    <span class="stat-dot online"></span>
-                    <span class="stat-text">3 个模块已上线</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-dot dev"></span>
-                    <span class="stat-text">6 个模块开发中</span>
-                </div>
+            <div class="brand-text">
+                <span class="brand-name">计划需求管理</span>
+                <span class="brand-sub">Demand Planning Hub</span>
             </div>
         </div>
-    </div>
 
-    <!-- ===== Main Content ===== -->
-    <div class="main">
-
-        <!-- 已上线模块 -->
-        <h2 class="section-title">已上线模块</h2>
-        <div class="module-grid">
-
-            <!-- 出货方案生成器 -->
-            <a class="module-card active" href="https://97powermen.github.io/shipment-plan-generator/" target="_blank" style="text-decoration:none;color:inherit;">
-                <div class="module-header">
-                    <div class="module-icon icon-blue">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M16 16v-2a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2"/>
-                            <rect x="2" y="16" width="20" height="5" rx="1"/>
-                            <path d="M7 9.5a2.5 2.5 0 0 0 5 0V6a2.5 2.5 0 0 0-5 0"/>
-                            <path d="M12 7h6l2 3v6"/>
-                            <circle cx="17" cy="18.5" r="1.5"/>
-                        </svg>
-                    </div>
-                    <div class="module-title">出货方案生成器</div>
-                    <div class="module-desc">产品出货衔接方案工具，支持批量汇总、集装箱/散货出货汇总、补货下单表等多模式计算，覆盖需求、库存与安全库存全链路逻辑。</div>
-                    <div class="feature-tags">
-                        <span class="feature-tag">批量汇总</span>
-                        <span class="feature-tag">补货下单表</span>
-                        <span class="feature-tag">多模式计算</span>
-                    </div>
-                </div>
-                <div class="module-footer">
-                    <span class="status-badge status-online">
-                        <span class="status-dot-small"></span>
-                        已上线
-                    </span>
-                    <span class="module-action">点击进入 →</span>
-                </div>
-            </a>
-
-            <!-- 海外仓收费可视化 -->
-            <a class="module-card active" href="https://97powermen.github.io/warehouse-pricing/" target="_blank" style="text-decoration:none;color:inherit;">
-                <div class="module-header">
-                    <div class="module-icon icon-green">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                            <polyline points="9 22 9 12 15 12 15 22"/>
-                            <line x1="3" y1="22" x2="21" y2="22"/>
-                        </svg>
-                    </div>
-                    <div class="module-title">海外仓收费可视化</div>
-                    <div class="module-desc">PNP / NJ / NY 海外仓场景收费明细看板，支持多维度费用对比与可视化分析，已部署至 GitHub Pages 持续在线访问。</div>
-                    <div class="feature-tags">
-                        <span class="feature-tag">PNP仓</span>
-                        <span class="feature-tag">NJ仓</span>
-                        <span class="feature-tag">NY仓</span>
-                        <span class="feature-tag">在线访问</span>
-                    </div>
-                </div>
-                <div class="module-footer">
-                    <span class="status-badge status-online">
-                        <span class="status-dot-small"></span>
-                        已上线
-                    </span>
-                    <span class="module-action">点击进入 →</span>
-                </div>
-            </a>
-
-            <!-- 计划备货分析 -->
-            <a class="module-card active" href="https://97powermen.github.io/smart-replenishment/" target="_blank" style="text-decoration:none;color:inherit;">
-                <div class="module-header">
-                    <div class="module-icon icon-orange">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                            <line x1="12" y1="22.08" x2="12" y2="12"/>
-                        </svg>
-                    </div>
-                    <div class="module-title">计划备货分析</div>
-                    <div class="module-desc">基于 FBA 库存、在途可到、安全库存、目标库存等多维度数据，自动计算建议备货量与计划周期，支持批量导入与多人协作。</div>
-                    <div class="feature-tags">
-                        <span class="feature-tag">备货量计算</span>
-                        <span class="feature-tag">批量导入</span>
-                        <span class="feature-tag">前置期管理</span>
-                    </div>
-                </div>
-                <div class="module-footer">
-                    <span class="status-badge status-online">
-                        <span class="status-dot-small"></span>
-                        已上线
-                    </span>
-                    <span class="module-action">点击进入 →</span>
-                </div>
-            </a>
-
+        <div class="nav-group">
+            <div class="nav-group-title">总览</div>
+            <button class="nav-item active" data-target="top">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                工作台
+            </button>
+            <button class="nav-item" data-target="online-section">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                已上线模块
+                <span class="nav-count">3</span>
+            </button>
+            <button class="nav-item" data-target="dev-section">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                开发中模块
+                <span class="nav-count">6</span>
+            </button>
         </div>
 
-        <!-- 开发中模块 -->
-        <h2 class="section-title">开发中模块</h2>
-        <div class="module-grid">
-
-            <!-- 产品销量达成率看板 -->
-            <div class="module-card dev">
-                <div class="dev-overlay">开发中</div>
-                <div class="module-header">
-                    <div class="module-icon icon-purple">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="18" y1="20" x2="18" y2="10"/>
-                            <line x1="12" y1="20" x2="12" y2="4"/>
-                            <line x1="6" y1="20" x2="6" y2="14"/>
-                            <line x1="3" y1="20" x2="21" y2="20"/>
-                        </svg>
-                    </div>
-                    <div class="module-title">产品销量达成率看板</div>
-                    <div class="module-desc">覆盖经营总览、区域+1级、小组+1级、小平台、南美项目、TOP20 六大板块，按周/月达成率与预测满足率自动同步共享文件夹数据。</div>
-                    <div class="feature-tags">
-                        <span class="feature-tag">六大板块</span>
-                        <span class="feature-tag">周/月达成率</span>
-                        <span class="feature-tag">自动同步</span>
-                    </div>
-                </div>
-                <div class="module-footer">
-                    <span class="status-badge status-dev">
-                        <span class="status-dot-small"></span>
-                        开发中
-                    </span>
-                    <span class="module-action dev-text">敬请期待</span>
-                </div>
-            </div>
-
-            <!-- 销售预测 -->
-            <div class="module-card dev">
-                <div class="dev-overlay">开发中</div>
-                <div class="module-header">
-                    <div class="module-icon icon-teal">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
-                            <polyline points="16 7 22 7 22 13"/>
-                        </svg>
-                    </div>
-                    <div class="module-title">销售预测</div>
-                    <div class="module-desc">支持查询历史预测数据，展示最新预测结果，提供预测偏差分析、趋势研判与多维度预测对比，辅助备货与排产决策。</div>
-                    <div class="feature-tags">
-                        <span class="feature-tag">历史预测查询</span>
-                        <span class="feature-tag">最新预测显示</span>
-                        <span class="feature-tag">预测分析</span>
-                    </div>
-                </div>
-                <div class="module-footer">
-                    <span class="status-badge status-dev">
-                        <span class="status-dot-small"></span>
-                        开发中
-                    </span>
-                    <span class="module-action dev-text">敬请期待</span>
-                </div>
-            </div>
-
-            <!-- 海外仓补货计划 -->
-            <div class="module-card dev">
-                <div class="dev-overlay">开发中</div>
-                <div class="module-header">
-                    <div class="module-icon icon-rose">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="23 4 23 10 17 10"/>
-                            <polyline points="1 20 1 14 7 14"/>
-                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-                        </svg>
-                    </div>
-                    <div class="module-title">海外仓补货计划</div>
-                    <div class="module-desc">自动计算海外仓补货量，智能判断是否需要补货，并生成补货计划表，覆盖库存预警、在途数量与安全库存全链路。</div>
-                    <div class="feature-tags">
-                        <span class="feature-tag">补货量计算</span>
-                        <span class="feature-tag">补货判断</span>
-                        <span class="feature-tag">自动生成计划表</span>
-                    </div>
-                </div>
-                <div class="module-footer">
-                    <span class="status-badge status-dev">
-                        <span class="status-dot-small"></span>
-                        开发中
-                    </span>
-                    <span class="module-action dev-text">敬请期待</span>
-                </div>
-            </div>
-
-            <!-- 产品呆滞分析 -->
-            <div class="module-card dev">
-                <div class="dev-overlay">开发中</div>
-                <div class="module-header">
-                    <div class="module-icon icon-amber">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                            <line x1="12" y1="9" x2="12" y2="13"/>
-                            <line x1="12" y1="17" x2="12.01" y2="17"/>
-                        </svg>
-                    </div>
-                    <div class="module-title">产品呆滞分析</div>
-                    <div class="module-desc">自动计算产品是否呆滞，分析呆滞产品集中分布，支持按 SKU、品类、仓库多维度钻取，辅助库存周转优化与清仓决策。</div>
-                    <div class="feature-tags">
-                        <span class="feature-tag">呆滞判定</span>
-                        <span class="feature-tag">集中度分析</span>
-                        <span class="feature-tag">多维度钻取</span>
-                    </div>
-                </div>
-                <div class="module-footer">
-                    <span class="status-badge status-dev">
-                        <span class="status-dot-small"></span>
-                        开发中
-                    </span>
-                    <span class="module-action dev-text">敬请期待</span>
-                </div>
-            </div>
-
-            <!-- 新成本滚入测算 -->
-            <div class="module-card dev">
-                <div class="dev-overlay">开发中</div>
-                <div class="module-header">
-                    <div class="module-icon icon-indigo">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 2v20"/>
-                            <path d="M5 8l7-6 7 6"/>
-                            <path d="M5 16l7 6 7-6"/>
-                        </svg>
-                    </div>
-                    <div class="module-title">新成本滚入测算</div>
-                    <div class="module-desc">产品成本调整后，测算高/低成本产品预计滚入销售的时间与节奏，分析滚入进度与影响范围，辅助定价与利润预判。</div>
-                    <div class="feature-tags">
-                        <span class="feature-tag">滚入时间测算</span>
-                        <span class="feature-tag">高低货值分析</span>
-                        <span class="feature-tag">进度跟踪</span>
-                    </div>
-                </div>
-                <div class="module-footer">
-                    <span class="status-badge status-dev">
-                        <span class="status-dot-small"></span>
-                        开发中
-                    </span>
-                    <span class="module-action dev-text">敬请期待</span>
-                </div>
-            </div>
-
-            <!-- 产品预估出货量测算 -->
-            <div class="module-card dev">
-                <div class="dev-overlay">开发中</div>
-                <div class="module-header">
-                    <div class="module-icon icon-cyan">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                        </svg>
-                    </div>
-                    <div class="module-title">产品预估出货量测算</div>
-                    <div class="module-desc">基于预测数据，自动测算未来 3 个月或 6 个月的预计出货订单数，支持多周期切换与趋势对比，辅助产能与备货规划。</div>
-                    <div class="feature-tags">
-                        <span class="feature-tag">3 个月测算</span>
-                        <span class="feature-tag">6 个月测算</span>
-                        <span class="feature-tag">趋势对比</span>
-                    </div>
-                </div>
-                <div class="module-footer">
-                    <span class="status-badge status-dev">
-                        <span class="status-dot-small"></span>
-                        开发中
-                    </span>
-                    <span class="module-action dev-text">敬请期待</span>
-                </div>
-            </div>
-
+        <div class="nav-group">
+            <div class="nav-group-title">业务域 · 点击筛选</div>
+            <button class="nav-item" data-domain-filter="备货与补货">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16v-2a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2"/><rect x="2" y="16" width="20" height="5" rx="1"/><path d="M12 7h6l2 3v6"/></svg>
+                备货与补货
+                <span class="nav-count">3</span>
+            </button>
+            <button class="nav-item" data-domain-filter="预测与达成">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                预测与达成
+                <span class="nav-count">2</span>
+            </button>
+            <button class="nav-item" data-domain-filter="仓储与监控">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                仓储与监控
+                <span class="nav-count">1</span>
+            </button>
+            <button class="nav-item" data-domain-filter="成本与测算">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                成本与测算
+                <span class="nav-count">3</span>
+            </button>
+            <button class="nav-item" data-domain-filter="知识库">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                知识库
+                <span class="nav-count">0</span>
+            </button>
+            <button class="nav-item" data-domain-filter="海外仓管理">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                海外仓管理
+                <span class="nav-count" id="navWhCount">30</span>
+            </button>
         </div>
-    <div class="footer">
-        <p>计划需求管理系统 · 供应链计划平台 &copy; 2026</p>
+
+        <div class="nav-group">
+            <div class="nav-group-title">快捷入口</div>
+            <a class="nav-item" href="https://97powermen.github.io/shipment-plan-generator/" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                出货方案生成器
+            </a>
+            <a class="nav-item" href="https://97powermen.github.io/warehouse-pricing/" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                海外仓收费可视化
+            </a>
+            <a class="nav-item" href="https://97powermen.github.io/smart-replenishment/" target="_blank">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                计划备货分析
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <span class="live-dot"></span>
+            <span>GitHub Pages · 稳定运行</span>
+        </div>
+    </aside>
+
+    <!-- ===== Main ===== -->
+    <div class="main-wrap">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="breadcrumb">
+                <span>工作台</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                <span class="current">工作台</span>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-icon" title="系统状态">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                </div>
+                <div class="topbar-icon" title="模块更新动态">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span class="badge"></span>
+                </div>
+                <div class="topbar-user">
+                    <div class="avatar">SCM</div>
+                    <span>计划组</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="content" id="top">
+
+            <!-- Page Header -->
+            <div class="page-head">
+                <h1 class="page-title">工作台</h1>
+                <div class="quick-actions">
+                    <button class="quick-btn primary" data-target="top">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                        统计卡
+                    </button>
+                    <button class="quick-btn" data-target="chart-section">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        模块分布
+                    </button>
+                    <button class="quick-btn" data-target="online-section">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        已上线
+                    </button>
+                    <button class="quick-btn" data-target="dev-section">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        开发中
+                    </button>
+                </div>
+            </div>
+
+            <!-- Row 1: Core Metrics -->
+            <div class="metric-grid">
+                <div class="metric-card" style="--bar:100%">
+                    <div class="metric-top">
+                        <span class="metric-label">模块总数</span>
+                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+                    </div>
+                    <div class="metric-value">9</div>
+                </div>
+                <div class="metric-card tone-green" style="--bar:33%">
+                    <div class="metric-top">
+                        <span class="metric-label">已上线模块</span>
+                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                    </div>
+                    <div class="metric-value">3</div>
+                </div>
+                <div class="metric-card tone-amber" style="--bar:67%">
+                    <div class="metric-top">
+                        <span class="metric-label">开发中模块</span>
+                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
+                    </div>
+                    <div class="metric-value">6</div>
+                </div>
+                <div class="metric-card tone-purple" style="--bar:33%">
+                    <div class="metric-top">
+                        <span class="metric-label">上线率</span>
+                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></span>
+                    </div>
+                    <div class="metric-value">33<small>%</small></div>
+                </div>
+                <div class="metric-card tone-cyan" style="--bar:100%">
+                    <div class="metric-top">
+                        <span class="metric-label">在线访问入口</span>
+                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+                    </div>
+                    <div class="metric-value">3</div>
+                </div>
+                <div class="metric-card tone-green" style="--bar:100%">
+                    <div class="metric-top">
+                        <span class="metric-label">海外仓登录入口</span>
+                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                    </div>
+                    <div class="metric-value" id="metricWhCount">30</div>
+                </div>
+            </div>
+
+            <!-- Row 2: Domain Metrics (clickable filter) -->
+            <div class="metric-grid domains">
+                <div class="metric-card tone-cyan clickable" data-domain-filter="备货与补货" style="--bar:100%">
+                    <div class="metric-top">
+                        <span class="metric-label">备货与补货</span>
+                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 16v-2a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2"/><rect x="2" y="16" width="20" height="5" rx="1"/><path d="M12 7h6l2 3v6"/></svg></span>
+                    </div>
+                    <div class="metric-value">3</div>
+                </div>
+                <div class="metric-card clickable" data-domain-filter="预测与达成" style="--bar:67%">
+                    <div class="metric-top">
+                        <span class="metric-label">预测与达成</span>
+                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+                    </div>
+                    <div class="metric-value">2</div>
+                </div>
+                <div class="metric-card tone-rose clickable" data-domain-filter="仓储与监控" style="--bar:33%">
+                    <div class="metric-top">
+                        <span class="metric-label">仓储与监控</span>
+                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+                    </div>
+                    <div class="metric-value">1</div>
+                </div>
+                <div class="metric-card tone-indigo clickable" data-domain-filter="成本与测算" style="--bar:100%">
+                    <div class="metric-top">
+                        <span class="metric-label">成本与测算</span>
+                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+                    </div>
+                    <div class="metric-value">3</div>
+                </div>
+                <div class="metric-card clickable" data-domain-filter="知识库" style="--bar:0%">
+                    <div class="metric-top">
+                        <span class="metric-label">知识库</span>
+                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+                    </div>
+                    <div class="metric-value">0</div>
+                </div>
+                <div class="metric-card tone-green clickable" data-domain-filter="海外仓管理" style="--bar:100%">
+                    <div class="metric-top">
+                        <span class="metric-label">海外仓管理</span>
+                        <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                    </div>
+                    <div class="metric-value" id="domainWhCount">30</div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="chart-row" id="chart-section">
+                <section class="panel">
+                    <div class="panel-head">
+                        <span class="panel-title">模块状态分布</span>
+                        <span class="panel-sub">共 9 个模块</span>
+                    </div>
+                    <div class="hbar-list">
+                        <div class="hbar-row">
+                            <span class="hbar-label">已上线</span>
+                            <div class="hbar-track"><div class="hbar-fill" style="width:33.3%;--from:#0284c7;--to:#38bdf8;"></div></div>
+                            <span class="hbar-num">3</span>
+                        </div>
+                        <div class="hbar-row">
+                            <span class="hbar-label">开发中</span>
+                            <div class="hbar-track"><div class="hbar-fill" style="width:66.7%;--from:#d97706;--to:#fbbf24;"></div></div>
+                            <span class="hbar-num">6</span>
+                        </div>
+                        <div class="hbar-row">
+                            <span class="hbar-label">测试中</span>
+                            <div class="hbar-track"><div class="hbar-fill" style="width:0%;--from:#64748b;--to:#94a3b8;"></div></div>
+                            <span class="hbar-num">0</span>
+                        </div>
+                        <div class="hbar-row">
+                            <span class="hbar-label">已规划</span>
+                            <div class="hbar-track"><div class="hbar-fill" style="width:0%;--from:#059669;--to:#34d399;"></div></div>
+                            <span class="hbar-num">0</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <span class="panel-title">业务域模块分布</span>
+                        <span class="panel-sub" id="chartWhNote">功能模块口径 · 海外仓登录入口另计 30 个</span>
+                    </div>
+                    <div class="vchart">
+                        <div class="vcol" data-domain-filter="备货与补货"><span class="vnum">3</span><div class="vbar" style="height:100%"></div><span class="vlabel">备货与补货</span></div>
+                        <div class="vcol" data-domain-filter="预测与达成"><span class="vnum">2</span><div class="vbar" style="height:66.7%"></div><span class="vlabel">预测与达成</span></div>
+                        <div class="vcol" data-domain-filter="仓储与监控"><span class="vnum">1</span><div class="vbar" style="height:33.3%"></div><span class="vlabel">仓储与监控</span></div>
+                        <div class="vcol" data-domain-filter="成本与测算"><span class="vnum">3</span><div class="vbar" style="height:100%"></div><span class="vlabel">成本与测算</span></div>
+                        <div class="vcol" data-domain-filter="知识库"><span class="vnum">0</span><div class="vbar" style="height:0%"></div><span class="vlabel">知识库</span></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Filter Status -->
+            <div class="filter-bar" id="filterBar">
+                <span>当前业务域：<strong id="filterName"></strong> · 共 <span id="filterCount"></span></span>
+                <button class="filter-clear" id="filterClear">显示全部模块</button>
+            </div>
+
+            <!-- Online Modules -->
+            <section class="module-section" id="online-section">
+                <div class="module-section-head">
+                    <div class="module-section-title">
+                        <span class="dot online"></span>
+                        已上线模块
+                    </div>
+                    <span class="module-section-meta">3 个模块 · 点击直达</span>
+                </div>
+                <div class="module-grid">
+
+                    <!-- 出货方案生成器 -->
+                    <a class="module-card active" data-domain="备货与补货" href="https://97powermen.github.io/shipment-plan-generator/" target="_blank">
+                        <div class="card-top">
+                            <div class="module-icon icon-blue">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16v-2a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2"/><rect x="2" y="16" width="20" height="5" rx="1"/><path d="M7 9.5a2.5 2.5 0 0 0 5 0V6a2.5 2.5 0 0 0-5 0"/><path d="M12 7h6l2 3v6"/><circle cx="17" cy="18.5" r="1.5"/></svg>
+                            </div>
+                            <span class="status-pill online">已上线</span>
+                        </div>
+                        <div class="module-title">出货方案生成器</div>
+                        <div class="module-desc">产品出货衔接方案工具，支持批量汇总、集装箱/散货出货汇总、补货下单表等多模式计算，覆盖需求、库存与安全库存全链路逻辑。</div>
+                        <div class="feature-tags">
+                            <span class="feature-tag">批量汇总</span>
+                            <span class="feature-tag">补货下单表</span>
+                            <span class="feature-tag">多模式计算</span>
+                        </div>
+                        <div class="card-foot">
+                            <span class="card-domain">备货与补货</span>
+                            <span class="card-enter">点击进入 →</span>
+                        </div>
+                    </a>
+
+                    <!-- 海外仓收费可视化 -->
+                    <a class="module-card active" data-domain="成本与测算" href="https://97powermen.github.io/warehouse-pricing/" target="_blank">
+                        <div class="card-top">
+                            <div class="module-icon icon-green">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/><line x1="3" y1="22" x2="21" y2="22"/></svg>
+                            </div>
+                            <span class="status-pill online">已上线</span>
+                        </div>
+                        <div class="module-title">海外仓收费可视化</div>
+                        <div class="module-desc">PNP / NJ / NY 海外仓场景收费明细看板，支持多维度费用对比与可视化分析，已部署至 GitHub Pages 持续在线访问。</div>
+                        <div class="feature-tags">
+                            <span class="feature-tag">PNP仓</span>
+                            <span class="feature-tag">NJ仓</span>
+                            <span class="feature-tag">NY仓</span>
+                            <span class="feature-tag">在线访问</span>
+                        </div>
+                        <div class="card-foot">
+                            <span class="card-domain">成本与测算</span>
+                            <span class="card-enter">点击进入 →</span>
+                        </div>
+                    </a>
+
+                    <!-- 计划备货分析 -->
+                    <a class="module-card active" data-domain="备货与补货" href="https://97powermen.github.io/smart-replenishment/" target="_blank">
+                        <div class="card-top">
+                            <div class="module-icon icon-orange">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                            </div>
+                            <span class="status-pill online">已上线</span>
+                        </div>
+                        <div class="module-title">计划备货分析</div>
+                        <div class="module-desc">基于 FBA 库存、在途可到、安全库存、目标库存等多维度数据，自动计算建议备货量与计划周期，支持批量导入与多人协作。</div>
+                        <div class="feature-tags">
+                            <span class="feature-tag">备货量计算</span>
+                            <span class="feature-tag">批量导入</span>
+                            <span class="feature-tag">前置期管理</span>
+                        </div>
+                        <div class="card-foot">
+                            <span class="card-domain">备货与补货</span>
+                            <span class="card-enter">点击进入 →</span>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- Dev Modules -->
+            <section class="module-section" id="dev-section">
+                <div class="module-section-head">
+                    <div class="module-section-title">
+                        <span class="dot dev"></span>
+                        开发中模块
+                    </div>
+                    <span class="module-section-meta">6 个模块 · 敬请期待</span>
+                </div>
+                <div class="module-grid">
+
+                    <!-- 产品销量达成率看板 -->
+                    <div class="module-card dev" data-domain="预测与达成">
+                        <div class="card-top">
+                            <div class="module-icon icon-purple">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></svg>
+                            </div>
+                            <span class="status-pill dev">开发中</span>
+                        </div>
+                        <div class="module-title">产品销量达成率看板</div>
+                        <div class="module-desc">覆盖经营总览、区域+1级、小组+1级、小平台、南美项目、TOP20 六大板块，按周/月达成率与预测满足率自动同步共享文件夹数据。</div>
+                        <div class="feature-tags">
+                            <span class="feature-tag">六大板块</span>
+                            <span class="feature-tag">周/月达成率</span>
+                            <span class="feature-tag">自动同步</span>
+                        </div>
+                        <div class="card-foot">
+                            <span class="card-domain">预测与达成</span>
+                            <span class="card-enter dev-text">敬请期待</span>
+                        </div>
+                    </div>
+
+                    <!-- 销售预测 -->
+                    <div class="module-card dev" data-domain="预测与达成">
+                        <div class="card-top">
+                            <div class="module-icon icon-teal">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                            </div>
+                            <span class="status-pill dev">开发中</span>
+                        </div>
+                        <div class="module-title">销售预测</div>
+                        <div class="module-desc">支持查询历史预测数据，展示最新预测结果，提供预测偏差分析、趋势研判与多维度预测对比，辅助备货与排产决策。</div>
+                        <div class="feature-tags">
+                            <span class="feature-tag">历史预测查询</span>
+                            <span class="feature-tag">最新预测显示</span>
+                            <span class="feature-tag">预测分析</span>
+                        </div>
+                        <div class="card-foot">
+                            <span class="card-domain">预测与达成</span>
+                            <span class="card-enter dev-text">敬请期待</span>
+                        </div>
+                    </div>
+
+                    <!-- 海外仓补货计划 -->
+                    <div class="module-card dev" data-domain="备货与补货">
+                        <div class="card-top">
+                            <div class="module-icon icon-rose">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                            </div>
+                            <span class="status-pill dev">开发中</span>
+                        </div>
+                        <div class="module-title">海外仓补货计划</div>
+                        <div class="module-desc">自动计算海外仓补货量，智能判断是否需要补货，并生成补货计划表，覆盖库存预警、在途数量与安全库存全链路。</div>
+                        <div class="feature-tags">
+                            <span class="feature-tag">补货量计算</span>
+                            <span class="feature-tag">补货判断</span>
+                            <span class="feature-tag">自动生成计划表</span>
+                        </div>
+                        <div class="card-foot">
+                            <span class="card-domain">备货与补货</span>
+                            <span class="card-enter dev-text">敬请期待</span>
+                        </div>
+                    </div>
+
+                    <!-- 产品呆滞分析 -->
+                    <div class="module-card dev" data-domain="仓储与监控">
+                        <div class="card-top">
+                            <div class="module-icon icon-amber">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            </div>
+                            <span class="status-pill dev">开发中</span>
+                        </div>
+                        <div class="module-title">产品呆滞分析</div>
+                        <div class="module-desc">自动计算产品是否呆滞，分析呆滞产品集中分布，支持按 SKU、品类、仓库多维度钻取，辅助库存周转优化与清仓决策。</div>
+                        <div class="feature-tags">
+                            <span class="feature-tag">呆滞判定</span>
+                            <span class="feature-tag">集中度分析</span>
+                            <span class="feature-tag">多维度钻取</span>
+                        </div>
+                        <div class="card-foot">
+                            <span class="card-domain">仓储与监控</span>
+                            <span class="card-enter dev-text">敬请期待</span>
+                        </div>
+                    </div>
+
+                    <!-- 新成本滚入测算 -->
+                    <div class="module-card dev" data-domain="成本与测算">
+                        <div class="card-top">
+                            <div class="module-icon icon-indigo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M5 8l7-6 7 6"/><path d="M5 16l7 6 7-6"/></svg>
+                            </div>
+                            <span class="status-pill dev">开发中</span>
+                        </div>
+                        <div class="module-title">新成本滚入测算</div>
+                        <div class="module-desc">产品成本调整后，测算高/低成本产品预计滚入销售的时间与节奏，分析滚入进度与影响范围，辅助定价与利润预判。</div>
+                        <div class="feature-tags">
+                            <span class="feature-tag">滚入时间测算</span>
+                            <span class="feature-tag">高低货值分析</span>
+                            <span class="feature-tag">进度跟踪</span>
+                        </div>
+                        <div class="card-foot">
+                            <span class="card-domain">成本与测算</span>
+                            <span class="card-enter dev-text">敬请期待</span>
+                        </div>
+                    </div>
+
+                    <!-- 产品预估出货量测算 -->
+                    <div class="module-card dev" data-domain="成本与测算">
+                        <div class="card-top">
+                            <div class="module-icon icon-cyan">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                            </div>
+                            <span class="status-pill dev">开发中</span>
+                        </div>
+                        <div class="module-title">产品预估出货量测算</div>
+                        <div class="module-desc">基于预测数据，自动测算未来 3 个月或 6 个月的预计出货订单数，支持多周期切换与趋势对比，辅助产能与备货规划。</div>
+                        <div class="feature-tags">
+                            <span class="feature-tag">3 个月测算</span>
+                            <span class="feature-tag">6 个月测算</span>
+                            <span class="feature-tag">趋势对比</span>
+                        </div>
+                        <div class="card-foot">
+                            <span class="card-domain">成本与测算</span>
+                            <span class="card-enter dev-text">敬请期待</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 知识库：问答助手内嵌 -->
+            <div class="kb-panel" id="knowledge-section">
+                <div class="kb-head">
+                    <div>
+                        <div class="kb-title">计划知识库 · 智能问答</div>
+                        <div class="kb-sub">支持查询备货方案、补货方案、产品分类与尾程费用等规范，可选「智能问答」或「仅检索」模式</div>
+                    </div>
+                    <a class="kb-open" href="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH" target="_blank" rel="noopener">新窗口打开 ↗</a>
+                </div>
+                <iframe class="kb-frame" id="kbFrame" src="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH" title="计划知识库问答助手" loading="lazy"></iframe>
+            </div>
+
+            <!-- 海外仓管理：登录入口汇总 -->
+            <div class="warehouse-panel" id="warehouse-section">
+                <div class="wh-head">
+                    <div>
+                        <div class="wh-title">海外仓系统登录入口</div>
+                        <div class="wh-sub" id="whSub">共 30 个在合作入口 · 按仓库/主体区分，共用系统入口会重复出现</div>
+                    </div>
+                </div>
+                <div class="wh-toolbar">
+                    <input class="wh-search" id="whSearch" type="text" placeholder="搜索仓库 / 区域 / 系统 / 网址">
+                    <div class="wh-regions" id="whRegions">
+                    </div>
+                </div>
+                <div class="wh-grid" id="whGrid">
+                </div>
+                <div class="wh-empty" id="whEmpty">没有匹配的海外仓入口</div>
+            </div>
+
+            <div class="footer">计划需求管理系统 · 供应链计划平台 &copy; 2026</div>
+        </main>
     </div>
 
     <script>
-        // 添加卡片点击波纹效果
+
+        // ===== 海外仓登录入口数据（新增仓库只需在此数组追加一行）=====
+        // 字段：name 仓库名 / region 筛选区域 / loc 显示地区 / sys 系统 / biz 业务 / url 登录地址
+        const WAREHOUSES = [
+{
+"name": "PNP",
+"region": "美国",
+"loc": "美国",
+"sys": "自研系统",
+"biz": "中转",
+"url": "https://www.extensiv.com"
+},
+{
+"name": "PNP仓一件代发业务",
+"region": "美国",
+"loc": "美国",
+"sys": "领星OMS",
+"biz": "一件代发",
+"url": "https://oms.xlwms.com/login"
+},
+{
+"name": "壹拓云仓",
+"region": "自营仓",
+"loc": "欧美",
+"sys": "自研系统",
+"biz": "中转",
+"url": "http://8.209.106.161:8082/yizhiyin/index.jsp"
+},
+{
+"name": "NJ/NY易仓",
+"region": "自营仓",
+"loc": "美国",
+"sys": "自研系统",
+"biz": "一件代发",
+"url": "https://yzy.yunwms.com/"
+},
+{
+"name": "谷仓（美国）",
+"region": "美国",
+"loc": "美国",
+"sys": "自研系统",
+"biz": "一件代发",
+"url": "https://oms.goodcang.com/login"
+},
+{
+"name": "万盟",
+"region": "美国",
+"loc": "美国",
+"sys": "领星OMS",
+"biz": "一件代发",
+"url": "https://oms.xlwms.com"
+},
+{
+"name": "派速捷",
+"region": "美国",
+"loc": "美国",
+"sys": "OMS",
+"biz": "一件代发",
+"url": "https://oms.parceljet.com/"
+},
+{
+"name": "博远运通",
+"region": "美国",
+"loc": "美国",
+"sys": "海外仓调拨",
+"biz": "美发加运输",
+"url": "http://client.more56.com/"
+},
+{
+"name": "Pivotal Impartment",
+"region": "英国",
+"loc": "英国",
+"sys": "自研TWMS",
+"biz": "多账号共用",
+"url": "http://pivotal.yunwms.com/"
+},
+{
+"name": "谷仓（英国 C4/C5）",
+"region": "英国",
+"loc": "英国",
+"sys": "自研系统",
+"biz": "多账号共用",
+"url": "https://oms.goodcang.com/login"
+},
+{
+"name": "卓逊航日本海外仓",
+"region": "日本",
+"loc": "日本",
+"sys": "无系统",
+"biz": "中转",
+"url": "http://zxh.mzlsoft.com/user/index"
+},
+{
+"name": "鱼米国际（日本temu）",
+"region": "日本",
+"loc": "日本",
+"sys": "领星OMS",
+"biz": "12-4切换",
+"url": "https://oms.xlwms.com/dashboard"
+},
+{
+"name": "法国海外仓APS",
+"region": "欧洲",
+"loc": "法国",
+"sys": "领星OMS",
+"biz": "中转",
+"url": "https://oms.xlwms.com/login"
+},
+{
+"name": "西班牙T9",
+"region": "欧洲",
+"loc": "西班牙",
+"sys": "未对接系统",
+"biz": "退货",
+"url": "http://oms.iflyeagle.com"
+},
+{
+"name": "JH仓",
+"region": "欧洲",
+"loc": "意大利",
+"sys": "自研系统",
+"biz": "中转/退货",
+"url": "https://jhserviceswms.com/login"
+},
+{
+"name": "元速（SINTEX）",
+"region": "墨西哥",
+"loc": "墨西哥",
+"sys": "自研系统",
+"biz": "中转",
+"url": "http://124.71.221.227:82/login?redirect=%2Findex"
+},
+{
+"name": "美通",
+"region": "墨西哥",
+"loc": "墨西哥",
+"sys": "OMS",
+"biz": "退货",
+"url": "https://oms.xlwms.com/login"
+},
+{
+"name": "ENFI",
+"region": "墨西哥",
+"loc": "墨西哥",
+"sys": "自研系统",
+"biz": "中转",
+"url": "https://client.enfitabin.com/"
+},
+{
+"name": "迹域ERP系统",
+"region": "巴西",
+"loc": "巴西",
+"sys": "马帮ERP",
+"biz": "中转/一件代发",
+"url": "https://mabangerp.com"
+},
+{
+"name": "迹域TMS系统",
+"region": "巴西",
+"loc": "巴西",
+"sys": "马帮TMS",
+"biz": "中转/一件代发",
+"url": "https://tms.mabangerp.com"
+},
+{
+"name": "源信达",
+"region": "巴西",
+"loc": "巴西",
+"sys": "自研系统",
+"biz": "中转/一件代发",
+"url": "https://yxdsp.jfwms.net/web/dashboard"
+},
+{
+"name": "运无界",
+"region": "巴西",
+"loc": "巴西",
+"sys": "领星OMS",
+"biz": "中转/一件代发",
+"url": "http://oms.fullwhous.com/"
+},
+{
+"name": "华运达仓极风WMS",
+"region": "巴西",
+"loc": "巴西",
+"sys": "极风WMS",
+"biz": "中转/一件代发",
+"url": "https://dynr.jfwms.net"
+},
+{
+"name": "UPseller",
+"region": "巴西",
+"loc": "巴西",
+"sys": "UPseller",
+"biz": "中转/一件代发",
+"url": "https://app.upseller.com/home"
+},
+{
+"name": "安吉运通",
+"region": "巴西",
+"loc": "巴西",
+"sys": "极风WMS",
+"biz": "中转/一件代发",
+"url": "https://ajty.jfwms.net/"
+},
+{
+"name": "盈捷供应链巴西2号仓",
+"region": "巴西",
+"loc": "巴西",
+"sys": "极风WMS",
+"biz": "中转/一件代发",
+"url": "https://yingjie.jfwms.net"
+},
+{
+"name": "bayview",
+"region": "其他",
+"loc": "加拿大",
+"sys": "暂无系统",
+"biz": "中转/退货",
+"url": "https://oms.wexsu.com"
+},
+{
+"name": "千象盒子",
+"region": "其他",
+"loc": "南美",
+"sys": "自研系统",
+"biz": "一件代发",
+"url": "https://qxbox.yunwms.com/"
+},
+{
+"name": "易速菲（sintex创建）",
+"region": "其他",
+"loc": "泰国",
+"sys": "领星OMS",
+"biz": "一件代发",
+"url": "https://oms2.szestp.com/login"
+},
+{
+"name": "FDK-印度仓",
+"region": "其他",
+"loc": "印度",
+"sys": "OMS",
+"biz": "中转/退货",
+"url": "http://oms.fdkexpress.com/"
+},
+{
+"name": "宝辰云仓",
+"region": "其他",
+"loc": "韩国",
+"sys": "领星OMS",
+"biz": "退货",
+"url": "http://oms.xlwms.com"
+},
+{
+"name": "芯宏仓",
+"region": "其他",
+"loc": "阿根廷",
+"sys": "自研系统",
+"biz": "中转",
+"url": "https://oms.xhsnw.com/#/login"
+}
+];
+
+        const REGION_ORDER = ['美国', '巴西', '墨西哥', '英国', '日本', '欧洲', '其他'];
+        const whGrid = document.getElementById('whGrid');
+        const whRegions = document.getElementById('whRegions');
+
+        function esc(str) {
+            return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        function renderWarehouses() {
+            const total = WAREHOUSES.length;
+            const counts = {};
+            WAREHOUSES.forEach(w => { counts[w.region] = (counts[w.region] || 0) + 1; });
+            const regions = ['全部'].concat(REGION_ORDER.filter(r => counts[r]));
+            Object.keys(counts).filter(r => !REGION_ORDER.includes(r)).forEach(r => regions.push(r));
+
+            whRegions.innerHTML = regions.map((r, i) =>
+                `<button class="wh-chip${i === 0 ? ' active' : ''}" data-region="${esc(r)}">${esc(r)} ${r === '全部' ? total : counts[r]}</button>`
+            ).join('');
+
+            whGrid.innerHTML = WAREHOUSES.map(w => `
+                    <a class="wh-card" href="${esc(w.url)}" target="_blank" data-region="${esc(w.region)}"><div class="wh-card-top"><span class="wh-name">${esc(w.name)}</span><span class="wh-arrow">↗</span></div><div class="wh-meta"><span class="wh-tag region">${esc(w.loc)}</span><span class="wh-tag">${esc(w.sys)}</span><span class="wh-tag">${esc(w.biz)}</span></div><div class="wh-url">${esc(w.url)}</div></a>`
+            ).join('');
+
+            document.getElementById('navWhCount').textContent = total;
+            document.getElementById('metricWhCount').textContent = total;
+            document.getElementById('domainWhCount').textContent = total;
+            document.getElementById('chartWhNote').textContent = `功能模块口径 · 海外仓登录入口另计 ${total} 个`;
+            document.getElementById('whSub').textContent = `共 ${total} 个在合作入口 · 按仓库/主体区分，共用系统入口会重复出现`;
+            document.getElementById('whSub').dataset.count = total;
+        }
+        renderWarehouses();
+
+        // 业务域筛选
+        const filterBar = document.getElementById('filterBar');
+        const filterName = document.getElementById('filterName');
+        const filterCount = document.getElementById('filterCount');
+        const allCards = Array.from(document.querySelectorAll('.module-card'));
+        const allSections = Array.from(document.querySelectorAll('.module-section'));
+        const knowledgeSection = document.getElementById('knowledge-section');
+        const warehouseSection = document.getElementById('warehouse-section');
+        const whSearch = document.getElementById('whSearch');
+        let whCards = Array.from(document.querySelectorAll('.wh-card'));
+        const whEmpty = document.getElementById('whEmpty');
+        let whRegion = '全部';
+
+        function applyWhFilter() {
+            const kw = whSearch.value.trim().toLowerCase();
+            let n = 0;
+            whCards.forEach(c => {
+                const ok = (whRegion === '全部' || c.dataset.region === whRegion) &&
+                           (!kw || c.textContent.toLowerCase().includes(kw));
+                c.style.display = ok ? '' : 'none';
+                if (ok) n++;
+            });
+            whEmpty.classList.toggle('visible', n === 0);
+        }
+
+        whRegions.addEventListener('click', function(e) {
+            const chip = e.target.closest('.wh-chip');
+            if (!chip) return;
+            whRegions.querySelectorAll('.wh-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            whRegion = chip.dataset.region;
+            applyWhFilter();
+        });
+        whSearch.addEventListener('input', applyWhFilter);
+
+        function clearDomainFilter() {
+            allCards.forEach(c => c.style.display = '');
+            allSections.forEach(s => s.style.display = '');
+            knowledgeSection.classList.remove('visible');
+            warehouseSection.classList.remove('visible');
+            filterBar.classList.remove('visible');
+            document.querySelectorAll('[data-domain-filter]').forEach(el => el.classList.remove('selected'));
+            whCards = Array.from(document.querySelectorAll('.wh-card'));
+            whRegion = '全部';
+            whSearch.value = '';
+            document.querySelectorAll('#whRegions .wh-chip').forEach((c, i) => c.classList.toggle('active', i === 0));
+            applyWhFilter();
+        }
+
+        function applyDomainFilter(domain) {
+            clearDomainFilter();
+            const isWarehouse = domain === '海外仓管理';
+            let count = 0;
+            allCards.forEach(c => {
+                const match = c.dataset.domain === domain;
+                c.style.display = match ? '' : 'none';
+                if (match) count++;
+            });
+            allSections.forEach(s => {
+                const visible = s.querySelectorAll('.module-card:not([style*="display: none"])').length > 0;
+                s.style.display = visible ? '' : 'none';
+            });
+            knowledgeSection.classList.toggle('visible', domain === '知识库');
+            warehouseSection.classList.toggle('visible', isWarehouse);
+            filterName.textContent = domain;
+            filterCount.textContent = isWarehouse ? WAREHOUSES.length + ' 个登录入口'
+                : domain === '知识库' ? '1 个问答助手'
+                : count + ' 个模块';
+            filterBar.classList.add('visible');
+            document.querySelectorAll('[data-domain-filter]').forEach(el => {
+                el.classList.toggle('selected', el.dataset.domainFilter === domain);
+            });
+            filterBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        document.querySelectorAll('[data-domain-filter]').forEach(el => {
+            el.addEventListener('click', () => applyDomainFilter(el.dataset.domainFilter));
+        });
+        document.getElementById('filterClear').addEventListener('click', clearDomainFilter);
+
+        // 导航与快捷按钮：平滑滚动 + 高亮（同时清除业务域筛选）
+        document.querySelectorAll('[data-target]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                clearDomainFilter();
+                const target = document.getElementById(this.dataset.target);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (this.classList.contains('nav-item')) {
+                    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // 卡片点击波纹
         document.querySelectorAll('.module-card.active').forEach(card => {
             card.addEventListener('click', function(e) {
                 const ripple = document.createElement('span');
                 const rect = this.getBoundingClientRect();
                 const size = Math.max(rect.width, rect.height);
                 ripple.style.cssText = `
-                    position: absolute;
-                    width: ${size}px;
-                    height: ${size}px;
-                    left: ${e.clientX - rect.left - size/2}px;
-                    top: ${e.clientY - rect.top - size/2}px;
-                    background: rgba(37, 99, 235, 0.08);
-                    border-radius: 50%;
-                    transform: scale(0);
-                    animation: ripple 0.6s ease-out;
-                    pointer-events: none;
+                    position:absolute;
+                    width:${size}px; height:${size}px;
+                    left:${e.clientX - rect.left - size / 2}px;
+                    top:${e.clientY - rect.top - size / 2}px;
+                    background:rgba(56, 189, 248, 0.14);
+                    border-radius:50%;
+                    transform:scale(0);
+                    animation:ripple 0.6s ease-out;
+                    pointer-events:none;
                 `;
-                this.style.position = 'relative';
-                this.style.overflow = 'hidden';
                 this.appendChild(ripple);
                 setTimeout(() => ripple.remove(), 600);
             });
         });
 
-        // 添加动画样式
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes ripple {
-                to { transform: scale(2); opacity: 0; }
-            }
-        `;
-        document.head.appendChild(style);
-
-        // Back to home button: show after scrolling down
+        // 回到主页按钮：滚动后出现
         const backHomeBtn = document.getElementById('backHome');
         window.addEventListener('scroll', function() {
-            if (window.scrollY > 300) {
-                backHomeBtn.classList.add('visible');
-            } else {
-                backHomeBtn.classList.remove('visible');
-            }
+            backHomeBtn.classList.toggle('visible', window.scrollY > 300);
         });
     </script>
 
-    <!-- ===== Back to Home Floating Button ===== -->
     <a id="backHome" class="back-home" href="https://97powermen.github.io/supply-chain-hub/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-            <polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         回到主页
     </a>
 
