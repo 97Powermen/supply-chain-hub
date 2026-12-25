@@ -807,6 +807,8 @@
         /* 问答助手放大版 / 模型管理表格内容更高，单独加高内嵌高度 */
         .kb-frame#searchFrame { height: 1000px; }
         .kb-frame#modelFrame { height: 1570px; }
+        /* 报价单管理：嵌入云应用报价单视图，高度由 iframe 内容 postMessage 自适应 */
+        #quoteFrame { width: 100%; height: 520px; border: none; border-radius: 8px; background: transparent; display: block; }
         /* 模型管理：与问答助手/知识库一致，去掉外层面板标题与边框，内容通栏铺满 */
         #models-section { padding: 0; border: none; background: transparent; border-radius: 0; }
         #modelFrame { border: none; border-radius: 0; }
@@ -1426,7 +1428,7 @@
                 <button class="nav-subitem" data-whtab="quotes">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
                     报价单管理
-                    <span class="tab-count pending">待补</span>
+                    <span class="tab-count" id="quoteNavCount">0</span>
                 </button>
                 <button class="nav-subitem" data-whtab="info">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -2012,7 +2014,7 @@
             <div class="warehouse-panel" id="warehouse-section">
                 <div class="wh-tabs">
                     <button class="wh-tab active" data-whtab="portal">海外仓门户 <span class="tab-count wh-count-portal">32</span></button>
-                    <button class="wh-tab" data-whtab="quotes">报价单管理 <span class="tab-count pending">待补</span></button>
+                    <button class="wh-tab" data-whtab="quotes">报价单管理 <span class="tab-count" id="quoteTabCount">0</span></button>
                     <button class="wh-tab" data-whtab="info">仓库信息管理 <span class="tab-count wh-count-info">67</span></button>
                 </div>
 
@@ -2036,13 +2038,7 @@
 
                 <!-- 子栏目 2：报价单管理 -->
                 <div class="wh-pane" id="whtab-quotes">
-                    <div class="quote-empty">
-                        <div class="quote-empty-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-                        </div>
-                        <h3>报价单管理建设中</h3>
-                        <p>后续上传各海外仓尾程 / 仓储报价单后，可在此按仓库、国家、渠道查询与对比。</p>
-                    </div>
+                    <iframe class="quote-frame" id="quoteFrame" src="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH&view=quotes" title="报价单管理" loading="lazy"></iframe>
                 </div>
 
                 <!-- 子栏目 3：仓库信息管理 -->
@@ -2500,6 +2496,19 @@
                 const met = document.getElementById('metricKbCount');
                 if (nav) nav.textContent = n;
                 if (met) met.textContent = n;
+                return;
+            }
+            if (e.data.type === 'kb_quotes_info') {
+                const items = Number(e.data.items) || 0;
+                ['quoteTabCount', 'quoteNavCount'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = String(items);
+                });
+                return;
+            }
+            if (e.data.type === 'kb_resize' && e.data.view === 'quotes') {
+                const qf = document.getElementById('quoteFrame');
+                if (qf) qf.style.height = Math.max(420, Math.min(5000, Number(e.data.height) || 520)) + 'px';
                 return;
             }
             if (e.data.type === 'kb_model_info') {
