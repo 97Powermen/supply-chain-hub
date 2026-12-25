@@ -76,6 +76,99 @@
             color-scheme: light;
         }
 
+        /* 浅色暖橙 · 米白暖橙商务风 */
+        :root[data-theme="light-warm"] {
+            --bg: #f7f4ef;
+            --sidebar-bg: #fffdf9;
+            --topbar-bg: #fffdf9;
+            --topbar-from: #fdf9f3;
+            --card-bg: #fffefb;
+            --card-bg-hover: #fff7ec;
+            --panel-bg: #fffefb;
+            --border: #ece3d6;
+            --border-light: #dbcfbc;
+            --text: #2b2320;
+            --text-secondary: #5c5048;
+            --text-muted: #9b8c7e;
+            --text-strong: #1c1512;
+            --text-body: #3f352f;
+            --overlay-rgb: 40,25,10;
+            --accent: #ea580c;
+            --accent-strong: #c2410c;
+            --accent-rgb: 234,88,12;
+            --accent-strong-rgb: 194,65,12;
+            --accent-text: #c2410c;
+            --accent-text-2: #9a3412;
+            --brand-gradient: linear-gradient(135deg, #fb923c, #ea580c);
+            --avatar-gradient: linear-gradient(135deg, #fb923c, #f97316);
+            --vbar-from: #fb923c;
+            --vbar-to: #ea580c;
+            --frame-bg: #f7f4ef;
+            color-scheme: light;
+        }
+
+        /* 浅色青绿 · 清爽青绿商务风 */
+        :root[data-theme="light-green"] {
+            --bg: #f1f6f4;
+            --sidebar-bg: #ffffff;
+            --topbar-bg: #ffffff;
+            --topbar-from: #f4faf7;
+            --card-bg: #ffffff;
+            --card-bg-hover: #eef8f4;
+            --panel-bg: #ffffff;
+            --border: #dce9e3;
+            --border-light: #c4d9d0;
+            --text: #1c2b26;
+            --text-secondary: #44594f;
+            --text-muted: #84998f;
+            --text-strong: #0c1a15;
+            --text-body: #2f453c;
+            --overlay-rgb: 10,35,25;
+            --accent: #0d9488;
+            --accent-strong: #0f766e;
+            --accent-rgb: 13,148,136;
+            --accent-strong-rgb: 15,118,110;
+            --accent-text: #0f766e;
+            --accent-text-2: #115e59;
+            --brand-gradient: linear-gradient(135deg, #14b8a6, #0d9488);
+            --avatar-gradient: linear-gradient(135deg, #14b8a6, #0f766e);
+            --vbar-from: #2dd4bf;
+            --vbar-to: #0f766e;
+            --frame-bg: #f1f6f4;
+            color-scheme: light;
+        }
+
+        /* 浅色紫韵 · 优雅紫调商务风 */
+        :root[data-theme="light-violet"] {
+            --bg: #f5f3fb;
+            --sidebar-bg: #ffffff;
+            --topbar-bg: #ffffff;
+            --topbar-from: #f9f7fe;
+            --card-bg: #ffffff;
+            --card-bg-hover: #f3effd;
+            --panel-bg: #ffffff;
+            --border: #e4dff2;
+            --border-light: #d0c8e8;
+            --text: #241f36;
+            --text-secondary: #514a69;
+            --text-muted: #918aa8;
+            --text-strong: #140f26;
+            --text-body: #3a3352;
+            --overlay-rgb: 25,15,50;
+            --accent: #7c3aed;
+            --accent-strong: #6d28d9;
+            --accent-rgb: 124,58,237;
+            --accent-strong-rgb: 109,40,217;
+            --accent-text: #6d28d9;
+            --accent-text-2: #5b21b6;
+            --brand-gradient: linear-gradient(135deg, #a78bfa, #7c3aed);
+            --avatar-gradient: linear-gradient(135deg, #a78bfa, #8b5cf6);
+            --vbar-from: #a78bfa;
+            --vbar-to: #7c3aed;
+            --frame-bg: #f5f3fb;
+            color-scheme: light;
+        }
+
         /* 墨绿政务 · 深墨绿沉稳风 */
         :root[data-theme="green"] {
             --bg: #06120f;
@@ -139,20 +232,20 @@
         }
 
         /* 浅色主题下固定亮色文字的对比度补偿 */
-        :root[data-theme="light"] .wi-note { color: #92400e; }
-        :root[data-theme="light"] .nav-subitem .tab-count.pending,
-        :root[data-theme="light"] .status-pill.dev,
-        :root[data-theme="light"] .tab-count.pending { color: #b45309; }
-        :root[data-theme="light"] .wi-block.old summary { color: #b91c1c; }
-        :root[data-theme="light"] .status-pill.online,
-        :root[data-theme="light"] .wi-status { color: #047857; }
-        :root[data-theme="light"] .wi-tag.vendor { color: #6d28d9; }
-        :root[data-theme="light"] .wi-tag.country,
-        :root[data-theme="light"] .wh-tag.region { color: var(--accent-text); }
-        :root[data-theme="light"] .module-card.dev { opacity: 0.92; }
-        :root[data-theme="light"] .topbar { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); }
-        :root[data-theme="light"] .theme-menu { box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16); }
-        :root[data-theme="light"] .sidebar { box-shadow: 1px 0 3px rgba(15, 23, 42, 0.04); }
+        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .wi-note { color: #92400e; }
+        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .nav-subitem .tab-count.pending,
+        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .status-pill.dev,
+        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .tab-count.pending { color: #b45309; }
+        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .wi-block.old summary { color: #b91c1c; }
+        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .status-pill.online,
+        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .wi-status { color: #047857; }
+        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .wi-tag.vendor { color: #6d28d9; }
+        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .wi-tag.country,
+        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .wh-tag.region { color: var(--accent-text); }
+        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .module-card.dev { opacity: 0.92; }
+        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .topbar { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); }
+        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .theme-menu { box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16); }
+        :root[data-theme="light"], :root[data-theme="light-warm"], :root[data-theme="light-green"], :root[data-theme="light-violet"] .sidebar { box-shadow: 1px 0 3px rgba(15, 23, 42, 0.04); }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -1172,7 +1265,7 @@
         (function () {
             try {
                 var t = localStorage.getItem('portal_theme');
-                if (t === 'light' || t === 'green' || t === 'violet' || t === 'blue') {
+                if (t && /^(blue|green|violet|light(-warm|-green|-violet)?)$/.test(t)) {
                     document.documentElement.setAttribute('data-theme', t);
                 }
             } catch (e) {}
@@ -1327,6 +1420,24 @@
                             <span class="theme-dot" style="background:#f8fafc"></span>
                             <span class="theme-name">浅色简约</span>
                             <span class="theme-desc">白底浅色商务风</span>
+                            <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+                        <button class="theme-item" data-theme="light-warm" role="menuitem">
+                            <span class="theme-dot" style="background:#fb923c"></span>
+                            <span class="theme-name">浅色暖橙</span>
+                            <span class="theme-desc">米白暖橙商务风</span>
+                            <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+                        <button class="theme-item" data-theme="light-green" role="menuitem">
+                            <span class="theme-dot" style="background:#14b8a6"></span>
+                            <span class="theme-name">浅色青绿</span>
+                            <span class="theme-desc">清爽青绿商务风</span>
+                            <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+                        <button class="theme-item" data-theme="light-violet" role="menuitem">
+                            <span class="theme-dot" style="background:#a78bfa"></span>
+                            <span class="theme-name">浅色紫韵</span>
+                            <span class="theme-desc">优雅紫调商务风</span>
                             <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                         </button>
                         <button class="theme-item" data-theme="green" role="menuitem">
@@ -2521,7 +2632,7 @@
             const themeMenu = document.getElementById('themeMenu');
             if (!themeWrap || !themeBtn || !themeMenu) return;
             const themeItems = Array.from(themeMenu.querySelectorAll('.theme-item'));
-            const VALID = ['blue', 'light', 'green', 'violet'];
+            const VALID = ['blue', 'light', 'light-warm', 'light-green', 'light-violet', 'green', 'violet'];
 
             function setTheme(name, persist) {
                 if (!VALID.includes(name)) name = 'blue';
