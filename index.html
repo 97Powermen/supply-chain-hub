@@ -246,7 +246,50 @@
         :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .topbar { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); }
         :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .theme-menu,
         :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .pop-menu { box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16); }
-        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .sidebar { box-shadow: 1px 0 3px rgba(15, 23, 42, 0.04); }
+        /* 浅色主题：左侧导航栏改为深色（与浅色正文区区分开），文字与强调色按主题提亮 */
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .sidebar {
+            --text: #e8eef8;
+            --text-strong: #f4f8ff;
+            --text-secondary: #a9b8ce;
+            --text-muted: #78889f;
+            --border: rgba(255, 255, 255, 0.075);
+            --border-light: rgba(255, 255, 255, 0.14);
+            --overlay-rgb: 255, 255, 255;
+            border-right-color: rgba(255, 255, 255, 0.06);
+            box-shadow: 2px 0 14px rgba(15, 23, 42, 0.12);
+            scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+        }
+        :root[data-theme="light"] .sidebar {
+            --sidebar-bg: #131c2e;
+            --accent: #60a5fa;
+            --accent-rgb: 96, 165, 250;
+            --accent-strong-rgb: 59, 130, 246;
+            --accent-text: #93c5fd;
+        }
+        :root[data-theme="light-warm"] .sidebar {
+            --sidebar-bg: #241d18;
+            --accent: #fb923c;
+            --accent-rgb: 251, 146, 60;
+            --accent-strong-rgb: 234, 88, 12;
+            --accent-text: #fdba74;
+        }
+        :root[data-theme="light-green"] .sidebar {
+            --sidebar-bg: #0f2320;
+            --accent: #2dd4bf;
+            --accent-rgb: 45, 212, 191;
+            --accent-strong-rgb: 13, 148, 136;
+            --accent-text: #5eead4;
+        }
+        :root[data-theme="light-violet"] .sidebar {
+            --sidebar-bg: #1b1730;
+            --accent: #a78bfa;
+            --accent-rgb: 167, 139, 250;
+            --accent-strong-rgb: 124, 58, 237;
+            --accent-text: #c4b5fd;
+        }
+        :root:is([data-theme="light"], [data-theme="light-warm"], [data-theme="light-green"], [data-theme="light-violet"]) .sidebar .nav-subitem .tab-count.pending {
+            color: #fcd34d; background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.3);
+        }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
