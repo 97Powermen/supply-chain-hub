@@ -726,7 +726,10 @@
         }
         /* 问答助手放大版 / 模型管理表格内容更高，单独加高内嵌高度 */
         .kb-frame#searchFrame { height: 1000px; }
-        .kb-frame#modelFrame { height: 1120px; }
+        .kb-frame#modelFrame { height: 1600px; }
+        /* 模型管理：与问答助手/知识库一致，去掉外层面板标题与边框，内容通栏铺满 */
+        #models-section { padding: 0; border: none; background: transparent; border-radius: 0; }
+        #modelFrame { border: none; border-radius: 0; }
 
         /* 问答助手：去掉外层面板左右留白，让内部通栏面板贴满内容区两侧 */
         #search-section { padding: 0; overflow: hidden; }
@@ -1887,13 +1890,6 @@
 
             <!-- 模型管理：大模型列表（关联问答助手智能问答） -->
             <div class="kb-panel" id="models-section">
-                <div class="kb-head">
-                    <div>
-                        <div class="kb-title">模型管理 · 大模型列表</div>
-                        <div class="kb-sub">管理问答助手「智能问答（调大模型）」调用的模型，设为生效后问答助手立即改用该模型回答</div>
-                    </div>
-                    <a class="kb-open" href="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH&view=models" target="_blank" rel="noopener">新窗口打开 ↗</a>
-                </div>
                 <iframe class="kb-frame" id="modelFrame" src="https://planning-kb-88151.app.workbuddy.host/?sharecode=RHHYOKZATH&view=models" title="大模型管理" loading="lazy"></iframe>
             </div>
 
