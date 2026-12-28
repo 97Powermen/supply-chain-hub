@@ -2622,6 +2622,20 @@
             }
         });
 
+        // iframe 加载完成后，把当前主题同步给它（避免懒加载时序导致主题没跟上）
+        function currentTheme() {
+            try { return localStorage.getItem('portal_theme') || document.documentElement.getAttribute('data-theme') || 'blue'; }
+            catch (e) { return document.documentElement.getAttribute('data-theme') || 'blue'; }
+        }
+        function broadcastThemeToFrame(frame) {
+            if (!frame || !frame.contentWindow) return;
+            try { frame.contentWindow.postMessage({ type: 'kb_theme', theme: currentTheme() }, '*'); } catch (e) {}
+        }
+        ['kbFrame', 'searchFrame', 'modelFrame', 'quoteFrame'].forEach(id => {
+            const f = document.getElementById(id);
+            if (f) f.addEventListener('load', function() { broadcastThemeToFrame(f); });
+        });
+
         document.querySelectorAll('[data-domain-filter]').forEach(el => {
             el.addEventListener('click', () => applyDomainFilter(el.dataset.domainFilter));
         });
@@ -2852,6 +2866,13 @@
                 if (persist) {
                     try { localStorage.setItem('portal_theme', name); } catch (e) {}
                 }
+                // 把主题同步给内嵌的云应用 iframe（报价单/知识库/问答助手/模型管理），使其背景跟随门户
+                ['kbFrame', 'searchFrame', 'modelFrame', 'quoteFrame'].forEach(id => {
+                    const f = document.getElementById(id);
+                    if (f && f.contentWindow) {
+                        try { f.contentWindow.postMessage({ type: 'kb_theme', theme: name }, '*'); } catch (e) {}
+                    }
+                });
             }
 
             function closeMenu() {
