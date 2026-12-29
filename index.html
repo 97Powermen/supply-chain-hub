@@ -897,8 +897,8 @@
             width: 100%; height: 860px; display: block;
             border: 1px solid var(--border); border-radius: 8px; background: var(--frame-bg);
         }
-        /* 问答助手放大版 / 模型管理表格内容更高，单独加高内嵌高度 */
-        .kb-frame#searchFrame { height: 1000px; }
+        /* 问答助手：高度贴合视口剩余空间，保证底部输入条始终可见（JS 会精确校准） */
+        .kb-frame#searchFrame { height: calc(100vh - 142px); min-height: 420px; }
         .kb-frame#modelFrame { height: 1570px; }
         /* 报价单管理：嵌入云应用报价单视图，高度由 iframe 内容 postMessage 自适应 */
         #quoteFrame { width: 100%; height: 520px; border: none; border-radius: 8px; background: transparent; display: block; }
@@ -2588,7 +2588,23 @@
                 el.classList.toggle('selected', el.dataset.domainFilter === domain);
             });
             filterBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            requestAnimationFrame(fitSearchFrame);
+            setTimeout(fitSearchFrame, 480);
         }
+
+        // 问答助手 iframe 高度贴合视口，使底部对话输入条固定在可见区域底部
+        function fitSearchFrame() {
+            const sec = document.getElementById('search-section');
+            const frame = document.getElementById('searchFrame');
+            if (!sec || !frame || !sec.classList.contains('visible')) return;
+            const top = sec.getBoundingClientRect().top;
+            const h = Math.max(420, Math.floor(window.innerHeight - top - 8));
+            frame.style.height = h + 'px';
+        }
+        window.addEventListener('resize', fitSearchFrame);
+        window.addEventListener('scroll', function() {
+            if (searchSection.classList.contains('visible')) fitSearchFrame();
+        }, { passive: true });
 
         // 接收知识库 iframe 回传的文档数，同步侧栏与指标卡
         window.addEventListener('message', function(e) {
